@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Use TanStack Start file-based routes under `src/routes/`, with `index.tsx` as the homepage, because this is the project's fixed web structure.
