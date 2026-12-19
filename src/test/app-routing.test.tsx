@@ -15,6 +15,14 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/nos-produits").at(-1)?.routeId).toBe("/nos-produits");
   });
+  it("matches the Qualité page at /qualite", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/qualite").at(-1)?.routeId).toBe("/qualite");
+  });
+  it("matches the Fabrication page at /fabrication", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/fabrication").at(-1)?.routeId).toBe("/fabrication");
+  });
   it("matches a page for / instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 

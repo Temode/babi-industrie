@@ -4,7 +4,7 @@ import production from "@/assets/babi-production.asset.json";
 import tomate from "@/assets/babi-tomate.webp.asset.json";
 import vigne from "@/assets/babi-vigne.webp.asset.json";
 import convoyeur from "@/assets/babi-convoyeur.webp.asset.json";
-import labo from "@/assets/babi-labo.webp.asset.json";
+import gouttes from "@/assets/babi-gouttes.webp.asset.json";
 import atelier from "@/assets/babi-atelier.webp.asset.json";
 import ligne from "@/assets/babi-ligne.webp.asset.json";
 
@@ -181,24 +181,24 @@ function Index() {
                 <div className="card">
                   <h3>La fabrication</h3>
                   <p>Des processus rigoureux, entre tradition et innovation.</p>
-                  <Soon>Notre fabrication →</Soon>
+                  <Link to="/fabrication">Notre fabrication →</Link>
                 </div>
               </div>
               <div className="bb-step">
                 <img
                   className="im"
-                  src={labo.url}
-                  alt="Contrôle qualité en laboratoire"
-                  width={1200}
-                  height={794}
+                  src={gouttes.url}
+                  alt="Tomates perlées d’eau"
+                  width={933}
+                  height={1400}
                   loading="lazy"
-                  style={{ objectPosition: "62% center" }}
+                  style={{ objectPosition: "center 40%" }}
                 />
                 <span className="dot">3</span>
                 <div className="card">
                   <h3>La qualité</h3>
                   <p>Des produits contrôlés avant d’arriver chez vous.</p>
-                  <Soon>Qualité et certification →</Soon>
+                  <Link to="/qualite">Qualité et certification →</Link>
                 </div>
               </div>
             </div>

@@ -9,7 +9,7 @@ export function Soon({ className, children }: { className?: string; children: Re
 function MenuLink({ name, mobile = false, close }: { name: string; mobile?: boolean; close?: () => void }) {
   const path = useRouterState({ select: s => s.location.pathname });
   const content = <>{name}{mobile && <span aria-hidden="true">→</span>}</>;
-  const to = name === "Accueil" ? "/" : name === "À propos" ? "/a-propos" : name === "Nos produits" ? "/nos-produits" : null;
+  const to = name === "Accueil" ? "/" : name === "À propos" ? "/a-propos" : name === "Nos produits" ? "/nos-produits" : name === "Fabrication" ? "/fabrication" : name === "Qualité" ? "/qualite" : null;
   if (to) {
     return <Link to={to} className={path === to ? "on" : ""} aria-current={path === to ? "page" : undefined} onClick={close}>{content}</Link>;
   }
@@ -89,13 +89,13 @@ export function SiteFooter() { return (
               <h4>Découvrir Babi</h4>
               <Link to="/a-propos">À propos</Link>
               <Link to="/nos-produits">Nos produits</Link>
-              <Soon>Notre fabrication</Soon>
+              <Link to="/fabrication">Notre fabrication</Link>
               <Soon>Actualité</Soon>
             </div>
             <div className="fcol">
               <h4>Nos engagements</h4>
               <Soon>B! PACT</Soon>
-              <Soon>Qualité et certification</Soon>
+              <Link to="/qualite">Qualité et certification</Link>
               <Soon>Rejoindre Babi</Soon>
             </div>
             <div className="fcta">

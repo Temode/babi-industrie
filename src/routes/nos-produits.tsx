@@ -11,11 +11,10 @@ export const Route = createFileRoute("/nos-produits")({
   component: Products,
 });
 
-// Contenances, conditionnements et conservation : valeurs non fournies, pastilles « À confirmer » conservées.
-const specs = ["Contenance", "Conditionnement", "Conservation"] as const;
+// Contenance, conditionnement et conservation : valeurs fournies par le propriétaire.
 const formats = [
-  { key: "sachet", tag: "Format sachet", nom: "Babi en sachet", image: machine.url, alt: "Sachets de double concentré de tomate Babi sur la ligne de conditionnement" },
-  { key: "seau", tag: "Format seau", nom: "Babi en seau", image: production.url, alt: "Seaux de double concentré de tomate Babi sur la ligne de production" },
+  { key: "sachet", tag: "Format sachet", nom: "Babi en sachet", specs: [["Contenance", "70 g"], ["Conditionnement", "Carton de 50 sachets"], ["Conservation", "À l’abri de la chaleur et de l’humidité"]], image: machine.url, alt: "Sachets de double concentré de tomate Babi sur la ligne de conditionnement" },
+  { key: "seau", tag: "Format seau", nom: "Babi en seau", specs: [["Contenance", "1 kg"], ["Conditionnement", "Carton de 6 seaux"], ["Conservation", "Au frais après ouverture"]], image: production.url, alt: "Seaux de double concentré de tomate Babi sur la ligne de production" },
 ] as const;
 const clients = [
   { nom: "Grossistes", d: "M3 9l9-6 9 6v11H3zM9 20v-6h6v6" },
@@ -53,7 +52,7 @@ function Products() {
               <h3>{f.nom}</h3>
               <p className="sub">Double concentré de tomate</p>
               <div className="bp-specs">
-                {specs.map(s => <div key={s}><span>{s}</span><i className="bp-todo">À confirmer</i></div>)}
+                {f.specs.map(([k, v]) => <div key={k}><span>{k}</span><b>{v}</b></div>)}
               </div>
             </div>
           </article>)}
