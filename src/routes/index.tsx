@@ -25,7 +25,8 @@ function Index() {
   return <div className="babi-site">
     <header className="babi-header">
       <a href="#accueil" className="babi-logo" aria-label="Babi-Industrie, accueil"><img src={logo.url} alt="Babi" width={117} height={63}/></a>
-      <nav className="babi-desktop-nav" aria-label="Navigation principale">{navigation.map(([name, id]) => <a href={`#${id}`} key={id}>{name}</a>)}</nav>
+      <nav className="babi-desktop-nav" aria-label="Navigation principale">{navigation.map(([name, id]) => <a href={`#${id}`} key={id}>{name === "Processus de Fabrication" ? "Fabrication" : name === "Qualité et Certification" ? "Qualité" : name}</a>)}</nav>
+      <a href="#contact" className="babi-header-contact">Nous contacter</a>
       <button className="babi-menu-toggle" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" data-testid={ready ? "navigation-ready" : "navigation-loading"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
       {menuOpen && <nav className="babi-mobile-nav" id="mobile-navigation" aria-label="Navigation mobile">{navigation.map(([name, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{name}</a>)}</nav>}
     </header>
@@ -35,7 +36,6 @@ function Index() {
         <div className="babi-hero-copy"><h1>Célébrer<br/>l’excellence dans<br/>la transformation<br/>alimentaire</h1><a href="#engagements" className="babi-button babi-button-light">Explorez notre engagement</a></div>
       </section>
       <section id="apropos" className="babi-mission babi-narrow">
-        <p>Chez Babi-Industrie, notre mission est de promouvoir l’excellence dans la transformation alimentaire, afin de garantir des produits de qualité supérieure, respectueux de la santé et de l’environnement. Depuis notre création, nous nous sommes engagés à mettre en œuvre des processus de fabrication rigoureux, alliant tradition et innovation pour offrir le meilleur aux consommateurs.</p>
         <p>Chez <strong>Babi-Industrie</strong>, notre mission est de promouvoir <strong>l’excellence</strong> dans la transformation alimentaire, afin de garantir des produits de <strong>qualité supérieure</strong>, respectueux de la santé et de l’environnement. Depuis notre création, nous nous sommes engagés à mettre en œuvre des processus de fabrication rigoureux, alliant tradition et innovation pour offrir le meilleur aux consommateurs.</p>
         <a href="#fabrication" className="babi-button">Découvrez Babi-Industrie</a>
       </section>
@@ -62,6 +62,14 @@ function Index() {
       <div className="babi-production"><img src={production.url} alt="Des pots de concentré de tomate Babi sur la ligne de production" width={435} height={217} loading="lazy"/></div>
       <section className="babi-pending babi-content"><div id="actualite"><h2>Actualité</h2><p>Les actualités de Babi-Industrie seront ajoutées prochainement.</p></div><div id="contact"><h2>Contact</h2><p>Les coordonnées officielles de Babi-Industrie seront ajoutées prochainement.</p></div></section>
     </main>
-    <footer className="babi-footer"><a href="#accueil" aria-label="Retour à l’accueil Babi-Industrie"><img src={logo.url} alt="Babi" width={78} height={42}/></a><p>© {new Date().getFullYear()} Babi-Industrie · Guinée</p><a href="#accueil">Retour en haut ↑</a></footer>
+    <footer className="babi-footer">
+      <div className="babi-footer-main">
+        <div className="babi-footer-brand"><a href="#accueil" aria-label="Retour à l’accueil Babi-Industrie"><img src={logo.url} alt="Babi" width={117} height={63}/></a><p>L’excellence dans la transformation alimentaire, au cœur de nos engagements.</p><span>République de Guinée</span></div>
+        <nav aria-label="Découvrir Babi"><h2>Découvrir Babi</h2><a href="#apropos">À propos</a><a href="#produits">Nos produits</a><a href="#fabrication">Notre fabrication</a><a href="#actualite">Actualité</a></nav>
+        <nav aria-label="Nos engagements"><h2>Nos engagements</h2><a href="#engagements">B! PACT</a><a href="#qualite">Qualité et certification</a><a href="#carrieres">Rejoindre Babi</a></nav>
+        <div className="babi-footer-contact"><h2>Échangeons</h2><p>Découvrez notre entreprise et nos engagements.</p><a href="#contact" className="babi-footer-cta">Nous contacter <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div className="babi-footer-bottom"><p>© {new Date().getFullYear()} Babi-Industrie. Tous droits réservés.</p><a href="#accueil">Retour en haut <span aria-hidden="true">↑</span></a></div>
+    </footer>
   </div>;
 }
