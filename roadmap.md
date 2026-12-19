@@ -1,10 +1,11 @@
 # Page d’accueil Babi-Industrie
 - [x] Reconstruire l’accueil à l’identique de la maquette du 19 déc. (code de référence, 1440 px) avec menu téléphone et colonnes empilées sur petits écrans.
-- [x] Page À propos : présentation créée avec le style de l’accueil, photos et textes de la maquette ; navigation activée.
+- [x] Page À propos : refaite à l’identique des maquettes ordinateur (1440 px) et téléphone (390 px) du paquet « à propos ».
 - [ ] Informations À propos : chiffres clés, date de création et nom du dirigeant hors de la page en attendant les corrections du propriétaire.
+- [ ] Bouton « Rejoindre Babi » (page À propos et pied de page) : inactif jusqu’à la création de sa page de destination.
 - [ ] Pages Nos produits, Fabrication, Qualité, Actualité, Contact : en attente des contenus ; leurs liens restent inactifs sur l’accueil jusque-là.
 - [ ] Logo officiel haute définition : en attente du propriétaire.
-- [ ] Après la prochaine publication : supprimer les quatre anciennes images inutilisées (atelier, engagement, équipe, inspire), encore affichées par la version en ligne.
+- [ ] Après la prochaine publication : supprimer les anciennes images inutilisées (atelier, engagement, équipe, inspire, homme au casque de l’ancienne page À propos), encore affichées par la version en ligne.
 - [ ] Plus tard : vidéo publicitaire cinématographique du produit.
 - [x] Version téléphone et tablette (sous 1024 px) reproduite à partir de la maquette mobile du 19 déc.
 - [x] Menu ouvert sur téléphone reproduit à partir de l’image fournie : liens séparés, flèches, fermeture rouge, contact et signature en bas.

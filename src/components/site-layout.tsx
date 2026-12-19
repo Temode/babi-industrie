@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import logo from "@/assets/babi-logo.asset.json";
 
 const menu = ["Accueil", "À propos", "Nos produits", "Fabrication", "Qualité", "Actualité", "Contact"] as const;
-function Soon({ className, children }: { className?: string; children: React.ReactNode }) {
+export function Soon({ className, children }: { className?: string; children: React.ReactNode }) {
   return <a role="link" aria-disabled="true" className={className}>{children}</a>;
 }
 function MenuLink({ name, mobile = false, close }: { name: string; mobile?: boolean; close?: () => void }) {
