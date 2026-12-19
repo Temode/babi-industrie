@@ -9,8 +9,8 @@ export function Soon({ className, children }: { className?: string; children: Re
 function MenuLink({ name, mobile = false, close }: { name: string; mobile?: boolean; close?: () => void }) {
   const path = useRouterState({ select: s => s.location.pathname });
   const content = <>{name}{mobile && <span aria-hidden="true">→</span>}</>;
-  if (name === "Accueil" || name === "À propos") {
-    const to = name === "Accueil" ? "/" : "/a-propos";
+  const to = name === "Accueil" ? "/" : name === "À propos" ? "/a-propos" : name === "Nos produits" ? "/nos-produits" : null;
+  if (to) {
     return <Link to={to} className={path === to ? "on" : ""} aria-current={path === to ? "page" : undefined} onClick={close}>{content}</Link>;
   }
   return <Soon>{content}</Soon>;
@@ -88,7 +88,7 @@ export function SiteFooter() { return (
             <div className="fcol">
               <h4>Découvrir Babi</h4>
               <Link to="/a-propos">À propos</Link>
-              <Soon>Nos produits</Soon>
+              <Link to="/nos-produits">Nos produits</Link>
               <Soon>Notre fabrication</Soon>
               <Soon>Actualité</Soon>
             </div>

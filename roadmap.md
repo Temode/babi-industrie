@@ -3,7 +3,9 @@
 - [x] Page À propos : refaite à l’identique des maquettes ordinateur (1440 px) et téléphone (390 px) du paquet « à propos ».
 - [ ] Informations À propos : chiffres clés, date de création et nom du dirigeant hors de la page en attendant les corrections du propriétaire.
 - [ ] Bouton « Rejoindre Babi » (page À propos et pied de page) : inactif jusqu’à la création de sa page de destination.
-- [ ] Pages Nos produits, Fabrication, Qualité, Actualité, Contact : en attente des contenus ; leurs liens restent inactifs sur l’accueil jusque-là.
+- [x] Page Nos produits : créée à l’identique des maquettes ordinateur (1440 px) et téléphone (390 px) du paquet « produits ».
+- [ ] Nos produits : contenance, conditionnement et conservation des deux formats en attente du client (pastilles « À confirmer » conservées).
+- [ ] Pages Fabrication, Qualité, Actualité, Contact : en attente des contenus ; leurs liens et les boutons « Nous contacter » restent inactifs jusque-là.
 - [ ] Logo officiel haute définition : en attente du propriétaire.
 - [ ] Après la prochaine publication : supprimer les anciennes images inutilisées (atelier, engagement, équipe, inspire, homme au casque de l’ancienne page À propos), encore affichées par la version en ligne.
 - [ ] Plus tard : vidéo publicitaire cinématographique du produit.

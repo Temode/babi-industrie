@@ -83,12 +83,12 @@ function Index() {
                 tradition et innovation.
               </p>
               <div className="bb-ctas">
-                <Soon className="bb-btn red">
+                <Link to="/nos-produits" className="bb-btn red">
                   Découvrir nos produits{" "}
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
-                </Soon>
+                </Link>
                 <Soon className="bb-btn line">Notre engagement</Soon>
               </div>
             </div>
