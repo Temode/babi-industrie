@@ -4,11 +4,13 @@
 - [ ] Informations À propos : chiffres clés, date de création et nom du dirigeant hors de la page en attendant les corrections du propriétaire.
 - [ ] Bouton « Rejoindre Babi » (page À propos et pied de page) : inactif jusqu’à la création de sa page de destination.
 - [x] Page Nos produits : créée à l’identique des maquettes ordinateur (1440 px) et téléphone (390 px) du paquet « produits ».
-- [ ] Nos produits : contenance, conditionnement et conservation des deux formats en attente du client (pastilles « À confirmer » conservées).
-- [ ] Pages Fabrication, Qualité, Actualité, Contact : en attente des contenus ; leurs liens et les boutons « Nous contacter » restent inactifs jusque-là.
+- [x] Nos produits : contenance, conditionnement et conservation fournis par le propriétaire et affichés (plus de pastille « À confirmer »).
+- [x] Page Qualité et certification : créée à l’identique des maquettes ordinateur et téléphone du paquet « qualité ».
+- [x] Page Fabrication : créée à l’identique des maquettes du paquet « fabrication », sans la pastille « Étapes à valider avec Babi » (retirée par le message de corrections).
+- [ ] Pages Actualité et Contact : en attente des contenus ; leurs liens et les boutons « Nous contacter » restent inactifs jusque-là.
 - [ ] Logo officiel haute définition : en attente du propriétaire.
-- [ ] Après la prochaine publication : supprimer les anciennes images inutilisées (atelier, engagement, équipe, inspire, homme au casque de l’ancienne page À propos), encore affichées par la version en ligne.
+- [ ] Après la prochaine publication : supprimer les anciennes images inutilisées (atelier, engagement, équipe, inspire, homme au casque de l’ancienne page À propos, laboratoire), encore affichées par la version en ligne.
 - [ ] Plus tard : vidéo publicitaire cinématographique du produit.
 - [x] Version téléphone et tablette (sous 1024 px) reproduite à partir de la maquette mobile du 19 déc.
 - [x] Menu ouvert sur téléphone reproduit à partir de l’image fournie : liens séparés, flèches, fermeture rouge, contact et signature en bas.
-- [x] 3ᵉ carte du carrousel mobile (« La qualité ») : photo du laboratoire, cadrage et contenu identiques à l’ordinateur confirmés par le propriétaire.
+- [x] Carte « La qualité » de l’accueil (ordinateur et téléphone) : photo babi-gouttes, cadrage center 40 %, lien vers la page Qualité.
