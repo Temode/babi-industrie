@@ -1,75 +1,370 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import equipe from "@/assets/babi-equipe.asset.json";
-import production from "@/assets/babi-production.asset.json";
-import engagement from "@/assets/babi-engagement.asset.json";
-import inspire from "@/assets/babi-inspire.asset.json";
-import atelier from "@/assets/babi-atelier.asset.json";
 import logo from "@/assets/babi-logo.asset.json";
+import production from "@/assets/babi-production.asset.json";
+import tomate from "@/assets/babi-tomate.webp.asset.json";
+import vigne from "@/assets/babi-vigne.webp.asset.json";
+import convoyeur from "@/assets/babi-convoyeur.webp.asset.json";
+import labo from "@/assets/babi-labo.webp.asset.json";
+import atelier from "@/assets/babi-atelier.webp.asset.json";
+import ligne from "@/assets/babi-ligne.webp.asset.json";
 
-const title = "Babi-Industrie | L’excellence dans la transformation alimentaire";
-const description = "Découvrez Babi-Industrie en Guinée : notre mission, notre savoir-faire et nos engagements pour l’excellence, la santé et l’environnement.";
+const title = "Babi-Industrie | L’excellence, du champ à la table";
+const description =
+  "Babi-Industrie, transformation alimentaire en Guinée : des produits de qualité supérieure, respectueux de la santé et de l’environnement.";
+
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [
-    { title }, { name: "description", content: description },
-    { property: "og:title", content: title }, { property: "og:description", content: description },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-  ] }), component: Index,
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
 });
-const navigation = [["Accueil", "accueil"], ["À propos", "apropos"], ["Nos Produits", "produits"], ["Processus de Fabrication", "fabrication"], ["Qualité et Certification", "qualite"], ["Actualité", "actualite"], ["Contact", "contact"]] as const;
+
+const menu = ["Accueil", "À propos", "Nos produits", "Fabrication", "Qualité", "Actualité", "Contact"] as const;
+
+/* Les pages du menu n’existent pas encore : liens visibles mais inactifs. */
+function Soon({ className, children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <a role="link" aria-disabled="true" className={className}>
+      {children}
+    </a>
+  );
+}
+
+const Star = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" />
+  </svg>
+);
+const Heart = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+  </svg>
+);
+const Leaf = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M5 19c8 0 14-6 14-14C11 5 5 10 5 17v2zM5 19l7-7" />
+  </svg>
+);
+const Team = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-3-2-5.4-4.5-5.9" />
+  </svg>
+);
+
 function Index() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
-  useEffect(() => { setReady(true); }, []);
-  return <div className="babi-site">
-    <header className="babi-header">
-      <a href="#accueil" className="babi-logo" aria-label="Babi-Industrie, accueil"><img src={logo.url} alt="Babi" width={117} height={63}/></a>
-      <nav className="babi-desktop-nav" aria-label="Navigation principale">{navigation.map(([name, id]) => <a href={`#${id}`} key={id}>{name === "Processus de Fabrication" ? "Fabrication" : name === "Qualité et Certification" ? "Qualité" : name}</a>)}</nav>
-      <a href="#contact" className="babi-header-contact">Nous contacter</a>
-      <button className="babi-menu-toggle" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" data-testid={ready ? "navigation-ready" : "navigation-loading"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
-      {menuOpen && <nav className="babi-mobile-nav" id="mobile-navigation" aria-label="Navigation mobile">{navigation.map(([name, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{name}</a>)}</nav>}
-    </header>
-    <main>
-      <section id="accueil" className="babi-hero">
-        <img src={equipe.url} alt="L’équipe Babi-Industrie dans l’atelier de transformation alimentaire" width={433} height={232} fetchPriority="high"/>
-        <div className="babi-hero-copy"><h1>Célébrer<br/>l’excellence dans<br/>la transformation<br/>alimentaire</h1><a href="#engagements" className="babi-button babi-button-light">Explorez notre engagement</a></div>
-      </section>
-      <section id="apropos" className="babi-mission babi-narrow">
-        <p>Chez <strong>Babi-Industrie</strong>, notre mission est de promouvoir <strong>l’excellence</strong> dans la transformation alimentaire, afin de garantir des produits de <strong>qualité supérieure</strong>, respectueux de la santé et de l’environnement. Depuis notre création, nous nous sommes engagés à mettre en œuvre des processus de fabrication rigoureux, alliant tradition et innovation pour offrir le meilleur aux consommateurs.</p>
-        <a href="#fabrication" className="babi-button">Découvrez Babi-Industrie</a>
-      </section>
-      <section id="produits" className="babi-inspire babi-content">
-        <div className="babi-inspire-image"><img src={inspire.url} alt="Un plat cuisiné coloré, inspiration culinaire" width={320} height={145} loading="lazy"/><h2 className="sr-only">Inspire</h2></div>
-        <p>La qualité alimentaire est au cœur de notre mission chez Babi-Industrie. Depuis notre création, nous travaillons avec rigueur pour offrir des produits savoureux et respectueux de nos engagements. Du champ à la table, l’innovation et le respect des traditions nous animent.</p>
-      </section>
-      <section id="engagements" className="babi-pact">
-        <h2 className="babi-content">B! PACT : Babi-Industrie s’investit<br/>pour l’excellence, la santé et<br/>l’environnement</h2>
-        <div id="qualite" className="babi-engagement">
-          <img src={engagement.url} alt="Un collaborateur Babi-Industrie sur la ligne de fabrication" width={222} height={209} loading="lazy"/>
-          <div className="babi-engagement-copy"><h3>Nos engagements<br/>pour le bien-être<br/>de tous</h3><p>Chez Babi-Industrie, nous plaçons la qualité et le bien-être au cœur de notre mission. Notre engagement se traduit par l’attention portée à nos produits, à nos équipes et à notre environnement. Ensemble, nous avançons vers un avenir plus responsable.</p><a href="#apropos" className="babi-button">Découvrez Babi-Industrie</a></div>
+  useEffect(() => setReady(true), []);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div id="top" className="bb antialiased">
+      <nav className="bb-nav" aria-label="Navigation principale">
+        <div className="bb-wrap">
+          <img className="bb-logo" src={logo.url} alt="Babi" width={84} height={46} />
+          <div className="bb-menu">
+            {menu.map((name, i) =>
+              i === 0 ? (
+                <a key={name} className="on" aria-current="page" href="#top">
+                  {name}
+                </a>
+              ) : (
+                <Soon key={name}>{name}</Soon>
+              ),
+            )}
+          </div>
+          <Soon className="bb-btn red bb-nav-cta">Nous contacter</Soon>
+          <button
+            type="button"
+            className="bb-burger"
+            aria-label="Ouvrir le menu"
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            data-testid={ready ? "menu-ready" : "menu-loading"}
+            onClick={() => setOpen(true)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
         </div>
-      </section>
-      <section id="fabrication" className="babi-workshop"><img src={atelier.url} alt="Des opératrices Babi-Industrie portant masques et gants sur la ligne de conditionnement" width={435} height={235} loading="lazy"/></section>
-      <section id="carrieres" className="babi-careers babi-narrow">
-        <h2>Rejoignez une<br/>entreprise<br/>engagée !</h2>
-        <p>Travailler chez nous, c’est avoir un impact positif sur soi-même, sur les autres et sur l’environnement.</p>
-        <p>Rejoignez une entreprise où votre engagement quotidien contribue à offrir des produits de qualité et à bâtir un avenir plus durable pour tous.</p>
-        <a href="#pourquoi-babi" className="babi-button">Pourquoi travailler chez Babi-Industrie</a>
-        <details id="pourquoi-babi" className="babi-career-reasons"><summary>Notre ambition commune</summary><p>Contribuer à la qualité alimentaire, partager un savoir-faire et grandir au sein d’une entreprise engagée.</p></details>
-        <details className="babi-jobs"><summary className="babi-button babi-button-outline">Nos offres d’emploi</summary><p>Les offres d’emploi seront présentées ici dès leur transmission par l’équipe Babi-Industrie.</p></details>
-      </section>
-      <div className="babi-production"><img src={production.url} alt="Des pots de concentré de tomate Babi sur la ligne de production" width={435} height={217} loading="lazy"/></div>
-      <section className="babi-pending babi-content"><div id="actualite"><h2>Actualité</h2><p>Les actualités de Babi-Industrie seront ajoutées prochainement.</p></div><div id="contact"><h2>Contact</h2><p>Les coordonnées officielles de Babi-Industrie seront ajoutées prochainement.</p></div></section>
-    </main>
-    <footer className="babi-footer">
-      <div className="babi-footer-main">
-        <div className="babi-footer-brand"><a href="#accueil" aria-label="Retour à l’accueil Babi-Industrie"><img src={logo.url} alt="Babi" width={117} height={63}/></a><p>L’excellence dans la transformation alimentaire, au cœur de nos engagements.</p><span>République de Guinée</span></div>
-        <nav aria-label="Découvrir Babi"><h2>Découvrir Babi</h2><a href="#apropos">À propos</a><a href="#produits">Nos produits</a><a href="#fabrication">Notre fabrication</a><a href="#actualite">Actualité</a></nav>
-        <nav aria-label="Nos engagements"><h2>Nos engagements</h2><a href="#engagements">B! PACT</a><a href="#qualite">Qualité et certification</a><a href="#carrieres">Rejoindre Babi</a></nav>
-        <div className="babi-footer-contact"><h2>Échangeons</h2><p>Découvrez notre entreprise et nos engagements.</p><a href="#contact" className="babi-footer-cta">Nous contacter <span aria-hidden="true">↗</span></a></div>
-      </div>
-      <div className="babi-footer-bottom"><p>© {new Date().getFullYear()} Babi-Industrie. Tous droits réservés.</p><a href="#accueil">Retour en haut <span aria-hidden="true">↑</span></a></div>
-    </footer>
-  </div>;
+      </nav>
+
+      {open && (
+        <div id="menu-mobile" className="bb-mobile" role="dialog" aria-modal="true" aria-label="Menu">
+          <div className="bb-mobile-top">
+            <img className="bb-logo" src={logo.url} alt="Babi" width={84} height={46} />
+            <button type="button" className="bb-burger" aria-label="Fermer le menu" autoFocus onClick={() => setOpen(false)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+          <div className="bb-mobile-links">
+            {menu.map((name, i) =>
+              i === 0 ? (
+                <a key={name} className="on" aria-current="page" href="#top" onClick={() => setOpen(false)}>
+                  {name}
+                </a>
+              ) : (
+                <Soon key={name}>{name}</Soon>
+              ),
+            )}
+          </div>
+          <Soon className="bb-btn red">Nous contacter</Soon>
+        </div>
+      )}
+
+      <main>
+        <section className="bb-hero">
+          <div className="bb-wrap bb-top">
+            <div>
+              <span className="bb-kicker">Transformation alimentaire · Guinée</span>
+              <h1>
+                L’excellence,<em>du champ à&nbsp;la&nbsp;table.</em>
+              </h1>
+              <p className="bb-lead">
+                Des produits de qualité supérieure, respectueux de la santé et de l’environnement, fabriqués avec rigueur, entre
+                tradition et innovation.
+              </p>
+              <div className="bb-ctas">
+                <Soon className="bb-btn red">
+                  Découvrir nos produits{" "}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </Soon>
+                <Soon className="bb-btn line">Notre engagement</Soon>
+              </div>
+            </div>
+            <div className="bb-panel">
+              <img className="bb-tomato" src={tomate.url} alt="Tomates fraîches" width={1342} height={977} fetchPriority="high" />
+              <div className="bb-prod">
+                <img
+                  className="ph"
+                  src={production.url}
+                  alt="Pots de concentré de tomate Babi sur la ligne de production"
+                  width={280}
+                  height={150}
+                />
+                <b>Nos produits</b>
+                <span>
+                  Voir la gamme Babi <i>→</i>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div className="bb-wrap bb-pillars">
+            <div>
+              <Star />
+              <p>
+                <b>L’excellence</b>
+                <span>Des processus de fabrication rigoureux</span>
+              </p>
+            </div>
+            <div>
+              <Heart />
+              <p>
+                <b>La santé</b>
+                <span>Des produits respectueux du consommateur</span>
+              </p>
+            </div>
+            <div>
+              <Leaf />
+              <p>
+                <b>L’environnement</b>
+                <span>Pour un avenir plus responsable</span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="bb-chain">
+          <div className="bb-wrap">
+            <div className="bb-head">
+              <div>
+                <span className="bb-kicker">Notre savoir-faire</span>
+                <h2 style={{ marginTop: 22 }}>
+                  Du champ
+                  <br />à la table, <em>sans&nbsp;détour.</em>
+                </h2>
+              </div>
+              <p className="bb-lead">
+                Chaque étape est suivie, du choix des matières premières jusqu’au produit qui arrive chez vous.
+              </p>
+            </div>
+            <div className="bb-steps">
+              <div className="bb-step">
+                <img className="im" src={vigne.url} alt="Tomates mûres sur la vigne" width={1200} height={1800} loading="lazy" />
+                <span className="dot">1</span>
+                <div className="card">
+                  <h3>La sélection</h3>
+                  <p>Des matières premières choisies pour leur qualité.</p>
+                  <Soon>À propos →</Soon>
+                </div>
+              </div>
+              <div className="bb-step">
+                <img
+                  className="im"
+                  src={convoyeur.url}
+                  alt="Tomates sur un convoyeur de fabrication"
+                  width={1200}
+                  height={1800}
+                  loading="lazy"
+                  style={{ objectPosition: "center 60%" }}
+                />
+                <span className="dot">2</span>
+                <div className="card">
+                  <h3>La fabrication</h3>
+                  <p>Des processus rigoureux, entre tradition et innovation.</p>
+                  <Soon>Notre fabrication →</Soon>
+                </div>
+              </div>
+              <div className="bb-step">
+                <img
+                  className="im"
+                  src={labo.url}
+                  alt="Contrôle qualité en laboratoire"
+                  width={1200}
+                  height={794}
+                  loading="lazy"
+                  style={{ objectPosition: "62% center" }}
+                />
+                <span className="dot">3</span>
+                <div className="card">
+                  <h3>La qualité</h3>
+                  <p>Des produits contrôlés avant d’arriver chez vous.</p>
+                  <Soon>Qualité et certification →</Soon>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bb-pact">
+          <div className="bb-wrap">
+            <div>
+              <div className="mark" aria-hidden="true">
+                B<i>!</i>
+              </div>
+              <h2>
+                B! PACT : notre engagement pour le <span style={{ whiteSpace: "nowrap" }}>bien-être</span> de tous.
+              </h2>
+              <p className="bb-lead">
+                Nous plaçons la qualité et le bien-être au cœur de notre mission : nos produits, nos équipes et notre
+                environnement.
+              </p>
+              <div className="eng">
+                <div>
+                  <Star />
+                  <p>
+                    <b>Nos produits</b>
+                    <span>Une attention portée à chaque étape</span>
+                  </p>
+                </div>
+                <div>
+                  <Team />
+                  <p>
+                    <b>Nos équipes</b>
+                    <span>Un travail qui a un impact positif</span>
+                  </p>
+                </div>
+                <div>
+                  <Leaf />
+                  <p>
+                    <b>Notre environnement</b>
+                    <span>Vers un avenir plus responsable</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="photo">
+              <img src={atelier.url} alt="Équipe Babi-Industrie dans l’atelier" width={1400} height={933} loading="lazy" />
+              <div className="stamp">
+                <b>Ensemble, plus responsables.</b>
+                <span>Découvrez nos engagements B! PACT →</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bb-jobs">
+          <div className="bb-wrap">
+            <img className="ph" src={ligne.url} alt="Ligne de production Babi-Industrie" width={1400} height={933} loading="lazy" />
+            <div className="card">
+              <span className="bb-kicker">Rejoindre Babi</span>
+              <h2 style={{ marginTop: 20 }}>Rejoignez une entreprise engagée.</h2>
+              <p>Travailler chez nous, c’est avoir un impact positif sur soi-même, sur les autres et sur l’environnement.</p>
+              <div className="bb-ctas">
+                <Soon className="bb-btn white">Nos offres d’emploi</Soon>
+                <Soon className="bb-btn line">Pourquoi Babi-Industrie</Soon>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bb-footer">
+        <div className="bb-wrap">
+          <div className="fgrid">
+            <div className="fbrand">
+              <div className="flogo">
+                <img src={logo.url} alt="Babi" width={82} height={45} loading="lazy" />
+              </div>
+              <p>L’excellence dans la transformation alimentaire, au cœur de nos engagements.</p>
+              <small>République de Guinée</small>
+            </div>
+            <div className="fcol">
+              <h4>Découvrir Babi</h4>
+              <Soon>À propos</Soon>
+              <Soon>Nos produits</Soon>
+              <Soon>Notre fabrication</Soon>
+              <Soon>Actualité</Soon>
+            </div>
+            <div className="fcol">
+              <h4>Nos engagements</h4>
+              <Soon>B! PACT</Soon>
+              <Soon>Qualité et certification</Soon>
+              <Soon>Rejoindre Babi</Soon>
+            </div>
+            <div className="fcta">
+              <h3>Échangeons.</h3>
+              <p>Découvrez notre entreprise et nos engagements.</p>
+              <Soon className="bb-btn white">
+                Nous contacter{" "}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                  <path d="M7 17L17 7M9 7h8v8" />
+                </svg>
+              </Soon>
+            </div>
+          </div>
+          <div className="legal">
+            <span>© 2026 Babi-Industrie. Tous droits réservés.</span>
+            <a href="#top">Retour en haut ↑</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
 }
