@@ -5,5 +5,5 @@
 - [ ] Après la prochaine publication : supprimer les quatre anciennes images inutilisées (atelier, engagement, équipe, inspire), encore affichées par la version en ligne.
 - [ ] Plus tard : vidéo publicitaire cinématographique du produit.
 - [x] Version téléphone et tablette (sous 1024 px) reproduite à partir de la maquette mobile du 19 déc.
-- [ ] Menu ouvert sur téléphone : en attente de la maquette du propriétaire (le second envoi était identique au premier paquet, sans capture du menu) ; panneau crème actuel conservé en attendant.
+- [x] Menu ouvert sur téléphone reproduit à partir de l’image fournie : liens séparés, flèches, fermeture rouge, contact et signature en bas.
 - [x] 3ᵉ carte du carrousel mobile (« La qualité ») : photo du laboratoire, cadrage et contenu identiques à l’ordinateur confirmés par le propriétaire.

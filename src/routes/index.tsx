@@ -133,14 +133,17 @@ function Index() {
             {menu.map((name, i) =>
               i === 0 ? (
                 <a key={name} className="on" aria-current="page" href="#top" onClick={() => setOpen(false)}>
-                  {name}
+                  {name}<span aria-hidden="true">→</span>
                 </a>
               ) : (
-                <Soon key={name}>{name}</Soon>
+                <Soon key={name}>{name}<span aria-hidden="true">→</span></Soon>
               ),
             )}
           </div>
-          <Soon className="bb-btn red">Nous contacter</Soon>
+          <div className="bb-mobile-bottom">
+            <Soon className="bb-btn red">Nous contacter <span aria-hidden="true">↗</span></Soon>
+            <p>Babi-Industrie · République de Guinée</p>
+          </div>
         </div>
       )}
 
