@@ -219,6 +219,9 @@ body { font-family: var(--font-sans); }
 /* CHAINE */
 .bb-chain { padding: 160px 0 150px; }
 .bb-head { display: grid; grid-template-columns: 1fr 440px; align-items: end; margin-bottom: 64px; }
+.bb-chain h2 { margin-top: 22px; }
+.bb-jobs h2 { margin-top: 20px; }
+.bb .bb-m, .bb-prod > i, .bb-track, .bb-swipe { display: none; }
 .bb-chain h2 em { font-style: normal; color: var(--red); }
 .bb-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; position: relative; padding-top: 64px; }
 .bb-steps::before { content: ""; position: absolute; left: 22px; right: calc((100% - 64px)/3 - 22px); top: 21px; border-top: 3px dashed rgba(214,0,42,.4); z-index: 0; }
@@ -246,7 +249,7 @@ body { font-family: var(--font-sans); }
 .bb-pact .photo img { display: block; width: 100%; height: 100%; border-radius: 32px; object-fit: cover; object-position: 30% center; }
 .bb-pact .stamp { position: absolute; left: -56px; bottom: 72px; width: 250px; background: var(--red); border-radius: 22px; padding: 24px; color: #fff; }
 .bb-pact .stamp b { font-size: 26px; font-weight: 700; letter-spacing: -.02em; display: block; line-height: 1.1; }
-.bb-pact .stamp span { font-size: 15px; font-weight: 500; display: block; margin-top: 12px; line-height: 1.45; }
+.bb-pact .stamp > span { font-size: 15px; font-weight: 500; display: block; margin-top: 12px; line-height: 1.45; }
 
 /* CARRIERES */
 .bb-jobs { background: var(--cream); padding: 150px 0 120px; margin-top: -1px; }
@@ -273,10 +276,13 @@ body { font-family: var(--font-sans); }
 .bb-footer .fcta .bb-btn { height: 52px; font-size: 16px; }
 .bb-footer .legal { display: flex; justify-content: space-between; padding-top: 28px; font-size: 15px; font-weight: 500; color: #fff; }
 
-/* Tablette et téléphone : la maquette ne couvre que l’ordinateur ; colonnes empilées dans le même ordre. */
+/* Sous 1280 px : menu replié derrière le bouton menu. */
 @media (max-width: 1279.98px) {
-  .bb-menu, .bb-nav-cta { display: none; }
+  .bb .bb-menu, .bb .bb-nav-cta { display: none; }
   .bb-nav .bb-burger { display: flex; }
+}
+/* 1024 à 1279 px : mise en page ordinateur, colonnes empilées (inchangé). */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
   .bb h2, .bb-jobs h2 { font-size: clamp(36px, 9vw, 60px); }
   .bb-top { grid-template-columns: 1fr; min-height: 0; gap: 0; }
   .bb-hero h1 { font-size: clamp(46px, 13vw, 104px); }
@@ -284,7 +290,7 @@ body { font-family: var(--font-sans); }
   .bb-panel { margin-top: 88px; height: clamp(540px, 92vw, 660px); border-radius: clamp(28px, 5vw, 40px); }
   .bb-tomato { width: min(720px, 100%); left: -5%; top: -44px; }
   .bb-prod { right: 20px; bottom: 20px; width: min(300px, calc(100% - 40px)); }
-  .bb-prod span, .bb-pact .stamp span, .bb-footer .fbrand small, .bb-footer .legal { font-size: 16px; }
+  .bb-prod span, .bb-pact .stamp > span, .bb-footer .fbrand small, .bb-footer .legal { font-size: 16px; }
   .bb-pillars { margin-top: 56px; }
   .bb-chain { padding: 96px 0; }
   .bb-head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px; }
@@ -300,17 +306,110 @@ body { font-family: var(--font-sans); }
   .bb-footer { padding-top: 64px; border-radius: 40px 40px 0 0; }
   .bb-footer .fgrid { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 899.98px) {
-  .bb-wrap { width: calc(100% - 48px); }
-  .bb-mobile { padding-inline: 24px; }
-  .bb-pillars { grid-template-columns: 1fr; }
-  .bb-steps { grid-template-columns: 1fr; gap: 104px; }
+
+/* Sous 1024 px : maquette mobile (référence 390 px), valeurs reprises telles quelles du code de référence. */
+@media (max-width: 1023.98px) {
+  .bb { --m: 20px; }
+  .bb .bb-d { display: none; }
+  .bb .bb-m { display: inline; }
+  .bb-wrap { width: calc(100% - 2 * var(--m)); }
+  .bb-btn { display: flex; justify-content: center; height: 54px; padding: 0; width: 100%; }
+  .bb-kicker { font-size: 14px; }
+  .bb-kicker::before { width: 22px; }
+  .bb h2 { font-size: 38px; letter-spacing: -.035em; }
+  .bb-lead { font-size: 17px; }
+
+  .bb-nav, .bb-mobile-top { height: 68px; }
+  .bb-logo { width: 72px; height: 40px; object-position: left center; }
+  .bb-burger { width: 46px; height: 46px; background: var(--navy); color: #fff; }
+  .bb-burger svg { width: 20px; height: 20px; stroke-linecap: butt; }
+  .bb-burger .ext { display: none; }
+  .bb-mobile { padding: 0 var(--m) 32px; }
+
+  .bb-hero { padding-top: 20px; }
+  .bb-top { display: block; min-height: 0; }
+  .bb-hero h1 { font-size: 54px; line-height: .95; margin: 18px 0; }
+  .bb-hero .bb-lead { max-width: none; }
+  .bb-ctas { display: grid; gap: 10px; margin-top: 26px; }
+  .bb-panel { margin-top: 56px; height: 330px; border-radius: 30px; }
+  .bb-tomato { width: 390px; left: -44px; top: -46px; filter: drop-shadow(0 20px 16px rgba(110,0,22,.32)); }
+  .bb-prod { left: 14px; right: 14px; bottom: 14px; width: auto; border-radius: 20px; padding: 8px; display: flex; align-items: center; gap: 14px; box-shadow: 0 16px 32px rgba(90,0,18,.26); }
+  .bb-prod .ph { width: 96px; height: 72px; border-radius: 14px; flex: none; }
+  .bb-prod b { margin: 0; }
+  .bb-prod span { margin: 0; display: block; }
+  .bb-prod > i { display: block; margin-left: auto; margin-right: 10px; font-style: normal; color: var(--red); font-weight: 800; font-size: 20px; }
+  .bb-pillars { margin-top: 28px; display: block; border-top: 1px solid rgba(44,66,133,.16); border-bottom: 1px solid rgba(44,66,133,.16); }
+  .bb-pillars div { gap: 14px; align-items: center; padding: 14px 0; }
+  .bb-pillars div + div { border-top: 1px solid rgba(44,66,133,.16); }
+  .bb-pillars svg { width: 40px; height: 40px; padding: 9px; border-radius: 11px; }
+  .bb-pillars b { font-size: 17px; margin-bottom: 0; }
+  .bb-pillars span { font-size: 15px; line-height: 1.4; }
+
+  .bb-chain { padding: 88px 0 80px; }
+  .bb-head { display: block; margin-bottom: 0; }
+  .bb-chain h2 { margin-top: 16px; }
+  .bb-chain h2 br { display: none; }
+  .bb-chain .bb-lead { margin-top: 16px; }
+  .bb-track { display: flex; align-items: center; margin: 34px 0 18px; }
+  .bb-track span { width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; font-size: 15px; display: grid; place-items: center; flex: none; box-shadow: 0 0 0 6px var(--cream); }
+  .bb-track span.off { background: #F3D9DE; color: var(--red); }
+  .bb-track i { flex: 1; border-top: 2.5px dashed rgba(214,0,42,.4); }
+  .bb-steps { display: flex; gap: 14px; padding: 0 var(--m); margin: 0 calc(-1 * var(--m)); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--m); overscroll-behavior-x: contain; scrollbar-width: none; }
   .bb-steps::before { display: none; }
-  .bb-step .im { height: clamp(320px, 90vw, 472px); }
+  .bb-step { flex: none; width: 300px; scroll-snap-align: start; }
+  .bb-step .dot { display: none; }
+  .bb-step .im { height: 300px; border-radius: 24px; filter: none; }
+  .bb-step .card { margin: -70px 14px 0; border-radius: 20px; padding: 20px 20px 22px; }
+  .bb-step h3 { font-size: 24px; margin-bottom: 8px; }
+  .bb-step p { font-size: 16px; line-height: 1.5; }
+  .bb .bb-step a { margin-top: 14px; }
+  .bb-swipe { margin-top: 18px; font-size: 15px; font-weight: 500; color: var(--ink2); display: flex; align-items: center; gap: 8px; }
+  .bb-swipe svg { width: 18px; stroke: var(--ink2); fill: none; stroke-width: 2; }
+
+  .bb-pact { padding: 72px 0 80px; border-radius: 36px 36px 0 0; }
+  .bb-pact .bb-wrap { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
+  .bb-pact .bb-wrap > div:first-child { display: contents; }
+  .bb-pact .mark { align-self: flex-start; width: 120px; height: 94px; border-radius: 22px; font-size: 80px; padding-bottom: 6px; }
+  .bb-pact h2 { font-size: 34px; margin: 28px 0 16px; }
+  .bb-pact .photo { order: 1; margin-top: 32px; height: 280px; border-radius: 26px; filter: none; }
+  .bb-pact .photo img { border-radius: 26px; }
+  .bb-pact .stamp { left: auto; right: -6px; bottom: -34px; width: 210px; border-radius: 18px; padding: 16px 18px; }
+  .bb-pact .stamp b { font-size: 20px; }
+  .bb-pact .stamp > span { margin-top: 8px; line-height: 1.4; }
+  .bb-pact .stamp .nw { display: block; margin-top: 8px; white-space: nowrap; }
+  .bb-pact .eng { order: 2; margin-top: 58px; gap: 10px; }
+  .bb-pact .eng div { gap: 16px; border-radius: 16px; padding: 16px 18px; }
+  .bb-pact .eng svg { width: 26px; height: 26px; }
+  .bb-pact .eng b { font-size: 17px; }
+  .bb-pact .eng span { font-size: 15px; line-height: 1.4; margin-top: 2px; }
+
+  .bb-jobs { padding: 80px 0 72px; }
+  .bb-jobs .bb-wrap { display: block; }
+  .bb-jobs .ph { height: 240px; border-radius: 26px; filter: none; }
+  .bb-jobs .card { border-radius: 26px; padding: 30px 24px 26px; margin: -48px 0 0 18px; }
+  .bb-jobs h2 { font-size: 34px; margin-top: 14px; }
+  .bb-jobs p { font-size: 17px; margin: 14px 0 22px; max-width: none; }
+  .bb-jobs .bb-ctas { gap: 10px; }
+
+  .bb-footer { padding: 52px 0 28px; border-radius: 36px 36px 0 0; }
+  .bb-footer .fgrid { grid-template-columns: 1fr 1fr; gap: 0 20px; padding-bottom: 0; border-bottom: 0; }
+  .bb-footer .fbrand, .bb-footer .fcta { grid-column: 1 / -1; }
+  .bb-footer .flogo { width: 92px; height: 50px; border-radius: 12px; }
+  .bb-footer .flogo img { width: 72px; }
+  .bb-footer .fbrand p { font-size: 16px; max-width: none; margin-top: 18px; }
+  .bb-footer .fbrand small { margin-top: 10px; }
+  .bb-footer .fcol { margin-top: 36px; }
+  .bb-footer .fcol h4 { font-size: 14px; margin-bottom: 14px; }
+  .bb .bb-footer .fcol a { font-size: 16px; margin-bottom: 12px; }
+  .bb-footer .fcta { border-radius: 22px; padding: 24px 22px; margin-top: 30px; }
+  .bb-footer .fcta h3 { font-size: 32px; }
+  .bb-footer .fcta p { margin: 10px 0 18px; }
+  .bb-footer .fcta .bb-btn { height: 54px; }
+  .bb-footer .legal { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.35); font-size: 14px; }
 }
-@media (max-width: 639.98px) {
-  .bb-footer .fgrid { grid-template-columns: 1fr; gap: 40px; padding-bottom: 48px; }
-  .bb-footer .legal { flex-direction: column; gap: 12px; }
-  .bb-pact .mark { width: 182px; height: 140px; font-size: 120px; border-radius: 26px; }
+.bb-steps::-webkit-scrollbar { display: none; }
+/* Tablette (768 à 1023 px) : version mobile, contenu limité à 640 px centrés. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .bb { --m: calc((100vw - 640px) / 2); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

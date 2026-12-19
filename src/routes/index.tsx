@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type UIEvent } from "react";
 import logo from "@/assets/babi-logo.asset.json";
 import production from "@/assets/babi-production.asset.json";
 import tomate from "@/assets/babi-tomate.webp.asset.json";
@@ -64,6 +64,13 @@ function Index() {
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
+  /* Téléphone : pastille de l’étape visible dans le carrousel. */
+  const [step, setStep] = useState(0);
+  const onSlide = (e: UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 2;
+    setStep(atEnd && el.scrollLeft > 0 ? 2 : Math.min(2, Math.round(el.scrollLeft / 314)));
+  };
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -105,7 +112,8 @@ function Index() {
             onClick={() => setOpen(true)}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h16" />
+              <path d="M4 7h16M4 12h16M4 17h10" />
+              <path className="ext" d="M14 17h6" />
             </svg>
           </button>
         </div>
@@ -140,7 +148,9 @@ function Index() {
         <section className="bb-hero">
           <div className="bb-wrap bb-top">
             <div>
-              <span className="bb-kicker">Transformation alimentaire · Guinée</span>
+              <span className="bb-kicker">
+                Transformation alimentaire<span className="bb-d">&nbsp;· Guinée</span>
+              </span>
               <h1>
                 L’excellence,<em>du champ à&nbsp;la&nbsp;table.</em>
               </h1>
@@ -168,10 +178,13 @@ function Index() {
                   width={280}
                   height={150}
                 />
-                <b>Nos produits</b>
-                <span>
-                  Voir la gamme Babi <i>→</i>
-                </span>
+                <div>
+                  <b>Nos produits</b>
+                  <span>
+                    Voir la gamme Babi <i className="bb-d">→</i>
+                  </span>
+                </div>
+                <i aria-hidden="true">→</i>
               </div>
             </div>
           </div>
@@ -205,16 +218,22 @@ function Index() {
             <div className="bb-head">
               <div>
                 <span className="bb-kicker">Notre savoir-faire</span>
-                <h2 style={{ marginTop: 22 }}>
-                  Du champ
-                  <br />à la table, <em>sans&nbsp;détour.</em>
+                <h2>
+                  Du champ <br />à la table, <em>sans&nbsp;détour.</em>
                 </h2>
               </div>
               <p className="bb-lead">
                 Chaque étape est suivie, du choix des matières premières jusqu’au produit qui arrive chez vous.
               </p>
             </div>
-            <div className="bb-steps">
+            <div className="bb-track" aria-hidden="true">
+              <span className={step === 0 ? undefined : "off"}>1</span>
+              <i />
+              <span className={step === 1 ? undefined : "off"}>2</span>
+              <i />
+              <span className={step === 2 ? undefined : "off"}>3</span>
+            </div>
+            <div className="bb-steps" onScroll={onSlide} data-testid="etapes">
               <div className="bb-step">
                 <img className="im" src={vigne.url} alt="Tomates mûres sur la vigne" width={1200} height={1800} loading="lazy" />
                 <span className="dot">1</span>
@@ -259,6 +278,12 @@ function Index() {
                 </div>
               </div>
             </div>
+            <p className="bb-swipe">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+              Faites glisser pour voir les 3 étapes
+            </p>
           </div>
         </section>
 
@@ -303,7 +328,10 @@ function Index() {
               <img src={atelier.url} alt="Équipe Babi-Industrie dans l’atelier" width={1400} height={933} loading="lazy" />
               <div className="stamp">
                 <b>Ensemble, plus responsables.</b>
-                <span>Découvrez nos engagements B! PACT →</span>
+                <span>
+                  <span className="bb-d">Découvrez nos</span>
+                  <span className="bb-m">Nos</span> engagements <span className="nw">B! PACT →</span>
+                </span>
               </div>
             </div>
           </div>
@@ -314,7 +342,7 @@ function Index() {
             <img className="ph" src={ligne.url} alt="Ligne de production Babi-Industrie" width={1400} height={933} loading="lazy" />
             <div className="card">
               <span className="bb-kicker">Rejoindre Babi</span>
-              <h2 style={{ marginTop: 20 }}>Rejoignez une entreprise engagée.</h2>
+              <h2>Rejoignez une entreprise engagée.</h2>
               <p>Travailler chez nous, c’est avoir un impact positif sur soi-même, sur les autres et sur l’environnement.</p>
               <div className="bb-ctas">
                 <Soon className="bb-btn white">Nos offres d’emploi</Soon>
@@ -360,7 +388,9 @@ function Index() {
             </div>
           </div>
           <div className="legal">
-            <span>© 2026 Babi-Industrie. Tous droits réservés.</span>
+            <span>
+              © 2026 Babi-Industrie<span className="bb-d">. Tous droits réservés.</span>
+            </span>
             <a href="#top">Retour en haut ↑</a>
           </div>
         </div>
