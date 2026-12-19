@@ -84,17 +84,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Babi-industrie" },
       {
         name: "description",
-        content: "Le nouveau site de Babi-industrie est en préparation.",
+        content: "Babi-Industrie : l’excellence dans la transformation alimentaire en Guinée.",
       },
       { property: "og:title", content: "Babi-industrie" },
       {
         property: "og:description",
-        content: "Le nouveau site de Babi-industrie est en préparation.",
+        content: "Babi-Industrie : l’excellence dans la transformation alimentaire en Guinée.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,450;0,500;0,550;0,600;0,650;0,700;1,400&display=swap" },
       {
         rel: "stylesheet",
         href: appCss,
