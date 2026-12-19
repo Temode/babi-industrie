@@ -419,3 +419,43 @@ body { font-family: var(--font-sans); }
   .bb { --m: calc((100vw - 640px) / 2); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* À propos — mêmes codes visuels que l’accueil. */
+.ba-hero { display: grid; grid-template-columns: 1fr 1.12fr; border-radius: 32px; overflow: hidden; margin-top: 40px; background: #2C4285; color: #fff; }
+.ba-hero-copy { padding: 40px 48px 64px; }
+.ba-hero-copy nav { display: flex; gap: 12px; font-size: 16px; margin-bottom: 48px; }
+.ba-hero-copy .bb-kicker { color: #fff; }
+.ba-hero h1 { font-size: clamp(36px, 3.9vw, 56px); line-height: 1.08; font-weight: 800; letter-spacing: -.03em; margin-top: 24px; }
+.ba-hero img { width: 100%; height: 100%; min-height: 620px; object-fit: cover; }
+.ba-intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 96px; padding: 120px 0; align-items: center; }
+.bb-about h2 { font-size: 44px; margin-top: 24px; }
+.bb-about p { font-size: 20px; line-height: 1.65; color: #394152; }
+.ba-vision { display: grid; grid-template-columns: 1fr 1fr; background: #2C4285; border-radius: 32px; overflow: hidden; }
+.ba-vision > div { padding: 64px 48px; }
+.ba-vision .bb-kicker, .bb-about .ba-vision h2, .ba-vision p { color: #fff; }
+.ba-vision p { margin-top: 32px; }
+.ba-vision img { width: 100%; height: 100%; object-fit: cover; min-height: 600px; }
+.ba-method { margin-top: 120px; margin-bottom: 120px; text-align: center; background: #F8EED4; border-radius: 32px; padding: 72px 96px; }
+.ba-method p { max-width: 760px; margin: 32px auto; }
+.ba-method blockquote { max-width: 880px; margin: 40px auto 0; font-size: 28px; line-height: 1.5; color: #2C4285; font-weight: 500; }
+.ba-passion { display: grid; grid-template-columns: 1fr 1.1fr; border-radius: 32px; overflow: hidden; margin-bottom: 120px; background: #F8EED4; }
+.ba-passion img { width: 100%; height: 540px; object-fit: cover; }
+.ba-passion > div { padding: 64px; }
+.bb-about .ba-passion h2 { color: #D6002A; }
+@media (max-width: 1023.98px) {
+  .ba-hero, .ba-intro, .ba-vision, .ba-passion { grid-template-columns: 1fr; }
+  .ba-hero { margin-top: 20px; border-radius: 24px; }
+  .ba-hero-copy { padding: 28px 24px 40px; }
+  .ba-hero-copy nav { margin-bottom: 32px; }
+  .ba-hero h1 { font-size: 38px; }
+  .ba-hero img { min-height: 0; height: 340px; }
+  .ba-intro { padding: 72px 0; gap: 24px; }
+  .bb-about h2 { font-size: 34px; }
+  .bb-about p { font-size: 17px; }
+  .ba-vision > div, .ba-passion > div { padding: 36px 24px; }
+  .ba-vision img { min-height: 0; height: 380px; }
+  .ba-method { margin-top: 72px; margin-bottom: 72px; padding: 40px 24px; }
+  .ba-method blockquote { font-size: 23px; }
+  .ba-passion { margin-bottom: 72px; }
+  .ba-passion img { height: 380px; }
+}

@@ -1,6 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, type UIEvent } from "react";
-import logo from "@/assets/babi-logo.asset.json";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState, type UIEvent } from "react";
 import production from "@/assets/babi-production.asset.json";
 import tomate from "@/assets/babi-tomate.webp.asset.json";
 import vigne from "@/assets/babi-vigne.webp.asset.json";
@@ -26,8 +25,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-const menu = ["Accueil", "À propos", "Nos produits", "Fabrication", "Qualité", "Actualité", "Contact"] as const;
 
 /* Les pages du menu n’existent pas encore : liens visibles mais inactifs. */
 function Soon({ className, children }: { className?: string; children: React.ReactNode }) {
@@ -61,9 +58,6 @@ const Team = () => (
 );
 
 function Index() {
-  const [open, setOpen] = useState(false);
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
   /* Téléphone : pastille de l’étape visible dans le carrousel. */
   const [step, setStep] = useState(0);
   const onSlide = (e: UIEvent<HTMLDivElement>) => {
@@ -71,82 +65,9 @@ function Index() {
     const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 2;
     setStep(atEnd && el.scrollLeft > 0 ? 2 : Math.min(2, Math.round(el.scrollLeft / 314)));
   };
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = previous;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
 
   return (
-    <div id="top" className="bb antialiased">
-      <nav className="bb-nav" aria-label="Navigation principale">
-        <div className="bb-wrap">
-          <img className="bb-logo" src={logo.url} alt="Babi" width={84} height={46} />
-          <div className="bb-menu">
-            {menu.map((name, i) =>
-              i === 0 ? (
-                <a key={name} className="on" aria-current="page" href="#top">
-                  {name}
-                </a>
-              ) : (
-                <Soon key={name}>{name}</Soon>
-              ),
-            )}
-          </div>
-          <Soon className="bb-btn red bb-nav-cta">Nous contacter</Soon>
-          <button
-            type="button"
-            className="bb-burger"
-            aria-label="Ouvrir le menu"
-            aria-expanded={open}
-            aria-controls="menu-mobile"
-            data-testid={ready ? "menu-ready" : "menu-loading"}
-            onClick={() => setOpen(true)}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h10" />
-              <path className="ext" d="M14 17h6" />
-            </svg>
-          </button>
-        </div>
-      </nav>
-
-      {open && (
-        <div id="menu-mobile" className="bb-mobile" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="bb-mobile-top">
-            <img className="bb-logo" src={logo.url} alt="Babi" width={84} height={46} />
-            <button type="button" className="bb-burger" aria-label="Fermer le menu" autoFocus onClick={() => setOpen(false)}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
-            </button>
-          </div>
-          <div className="bb-mobile-links">
-            {menu.map((name, i) =>
-              i === 0 ? (
-                <a key={name} className="on" aria-current="page" href="#top" onClick={() => setOpen(false)}>
-                  {name}<span aria-hidden="true">→</span>
-                </a>
-              ) : (
-                <Soon key={name}>{name}<span aria-hidden="true">→</span></Soon>
-              ),
-            )}
-          </div>
-          <div className="bb-mobile-bottom">
-            <Soon className="bb-btn red">Nous contacter <span aria-hidden="true">↗</span></Soon>
-            <p>Babi-Industrie · République de Guinée</p>
-          </div>
-        </div>
-      )}
-
+    <div>
       <main>
         <section className="bb-hero">
           <div className="bb-wrap bb-top">
@@ -243,7 +164,7 @@ function Index() {
                 <div className="card">
                   <h3>La sélection</h3>
                   <p>Des matières premières choisies pour leur qualité.</p>
-                  <Soon>À propos →</Soon>
+                  <Link to="/a-propos">À propos →</Link>
                 </div>
               </div>
               <div className="bb-step">
@@ -349,55 +270,14 @@ function Index() {
               <p>Travailler chez nous, c’est avoir un impact positif sur soi-même, sur les autres et sur l’environnement.</p>
               <div className="bb-ctas">
                 <Soon className="bb-btn white">Nos offres d’emploi</Soon>
-                <Soon className="bb-btn line">Pourquoi Babi-Industrie</Soon>
+                <Link to="/a-propos" className="bb-btn line">Pourquoi Babi-Industrie</Link>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="bb-footer">
-        <div className="bb-wrap">
-          <div className="fgrid">
-            <div className="fbrand">
-              <div className="flogo">
-                <img src={logo.url} alt="Babi" width={82} height={45} loading="lazy" />
-              </div>
-              <p>L’excellence dans la transformation alimentaire, au cœur de nos engagements.</p>
-              <small>République de Guinée</small>
-            </div>
-            <div className="fcol">
-              <h4>Découvrir Babi</h4>
-              <Soon>À propos</Soon>
-              <Soon>Nos produits</Soon>
-              <Soon>Notre fabrication</Soon>
-              <Soon>Actualité</Soon>
-            </div>
-            <div className="fcol">
-              <h4>Nos engagements</h4>
-              <Soon>B! PACT</Soon>
-              <Soon>Qualité et certification</Soon>
-              <Soon>Rejoindre Babi</Soon>
-            </div>
-            <div className="fcta">
-              <h3>Échangeons.</h3>
-              <p>Découvrez notre entreprise et nos engagements.</p>
-              <Soon className="bb-btn white">
-                Nous contacter{" "}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                  <path d="M7 17L17 7M9 7h8v8" />
-                </svg>
-              </Soon>
-            </div>
-          </div>
-          <div className="legal">
-            <span>
-              © 2026 Babi-Industrie<span className="bb-d">. Tous droits réservés.</span>
-            </span>
-            <a href="#top">Retour en haut ↑</a>
-          </div>
-        </div>
-      </footer>
+
     </div>
   );
 }
