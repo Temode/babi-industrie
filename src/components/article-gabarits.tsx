@@ -61,7 +61,7 @@ function Recette({ page, carte, aLire }: { page: PageRecette; carte: Article; aL
       <div className="bb-wrap">
         <Fil rubrique={carte.rubrique} />
         <div className="bx-band">
-          <img className="bx-plate" src={carte.image} alt={carte.alt} width={500} height={500} fetchPriority="high" />
+          {carte.image && <img className="bx-plate" src={carte.image} alt={carte.alt} width={500} height={500} fetchPriority="high" />}
           <div className="bn-meta"><span className="bn-tg">{page.etiquette}</span><span>{carte.date}</span></div>
           <h1>{page.titre}</h1>
           <p>{page.chapo}</p>
@@ -117,7 +117,7 @@ function Article_({ page, carte, aLire }: { page: PageArticle; carte: Article; a
           <div className="by"><i><img src={logo.url} alt="" width={36} height={20} /></i><div><b>{page.auteur}</b><span>{page.lieu}</span></div></div>
           <Partage titre={carte.titre} />
         </div>
-        <img className="cover" src={carte.image} alt={carte.alt} width={1248} height={620} fetchPriority="high" style={carte.cadrage ? { objectPosition: carte.cadrage } : undefined} />
+        {carte.image && <img className="cover" src={carte.image} alt={carte.alt} width={1248} height={620} fetchPriority="high" style={carte.cadrage ? { objectPosition: carte.cadrage } : undefined} />}
         {page.legende && <p className="cap">{page.legende}</p>}
         <div className="body"><div className="c">
           {page.corps.map((b, i) => b.type === "p" ? <p key={i}>{b.texte}</p>

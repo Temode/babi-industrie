@@ -9,8 +9,10 @@
 - [x] Page Fabrication : créée à l’identique des maquettes du paquet « fabrication », sans la pastille « Étapes à valider avec Babi » (retirée par le message de corrections).
 - [x] Page Actualité : créée à l’identique des maquettes ordinateur et téléphone du paquet « actualité » ; filtres par rubrique avec mise en page conservée.
 - [x] Pages d’articles : gabarits « Recette » et « Article » créés à l’identique des quatre maquettes ; pages du riz gras et du nouveau site reliées depuis la page Actualité ; partage Facebook, WhatsApp, LinkedIn et copie du lien ; « Toutes les recettes » ouvre Actualité sur la rubrique Recettes (confirmé).
-- [ ] Autres cartes du journal et « Voir plus d’articles » : sans page jusqu’au back-office.
-- [ ] Back-office des articles (connexion réservée à l’équipe, saisie, brouillon/publication, à la une, recette de la semaine, aperçu) : plan et questions envoyés ; ne rien construire avant la validation du propriétaire.
+- [ ] Huit cartes du journal sans texte : visibles et non cliquables jusqu’à la saisie de leur texte dans le back-office.
+- [x] Back-office des articles (/admin) : connexion réservée à l’équipe, écrans Articles et Équipe, brouillon/publication, photo, aperçu ordinateur et téléphone, « À la une », « Recette de la semaine », « À lire aussi » automatique ; articles existants repris.
+- [ ] Premiers comptes : le propriétaire et le client créent chacun leur mot de passe par « Première connexion » sur /auth (adresses déjà inscrites comme administrateurs).
+- [ ] E-mails de confirmation et de mot de passe oublié : envoyés depuis une adresse Lovable jusqu’à la configuration du domaine d’envoi.
 - [x] Page Contact : créée à l’identique des maquettes ordinateur et téléphone du paquet « contact » ; boutons « Nous contacter » et lien « Contact » reliés ; FAQ avec les réponses du propriétaire.
 - [ ] Formulaire de contact : envoi des demandes par e-mail à l’adresse de contact de Babi, en attente de la configuration du domaine par le propriétaire ; d’ici là le formulaire n’envoie rien et renvoie vers le téléphone et l’e-mail. Afficher alors la confirmation à la place du formulaire.
 - [x] Contact : pas de champ CV ; réponse 4 de la FAQ remplacée par le texte du propriétaire.

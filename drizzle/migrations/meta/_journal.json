@@ -29,6 +29,13 @@
       "when": 1797773779217,
       "tag": "0003_photos_et_acces_resserres",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797774038203,
+      "tag": "0004_comptes_reserves_equipe",
+      "breakpoints": true
     }
   ]
 }
