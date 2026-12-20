@@ -9,7 +9,7 @@ export function Soon({ className, children }: { className?: string; children: Re
 function MenuLink({ name, mobile = false, close }: { name: string; mobile?: boolean; close?: () => void }) {
   const path = useRouterState({ select: s => s.location.pathname });
   const content = <>{name}{mobile && <span aria-hidden="true">→</span>}</>;
-  const to = name === "Accueil" ? "/" : name === "À propos" ? "/a-propos" : name === "Nos produits" ? "/nos-produits" : name === "Fabrication" ? "/fabrication" : name === "Qualité" ? "/qualite" : null;
+  const to = name === "Accueil" ? "/" : name === "À propos" ? "/a-propos" : name === "Nos produits" ? "/nos-produits" : name === "Fabrication" ? "/fabrication" : name === "Qualité" ? "/qualite" : name === "Actualité" ? "/actualite" : null;
   if (to) {
     return <Link to={to} className={path === to ? "on" : ""} aria-current={path === to ? "page" : undefined} onClick={close}>{content}</Link>;
   }
@@ -90,7 +90,7 @@ export function SiteFooter() { return (
               <Link to="/a-propos">À propos</Link>
               <Link to="/nos-produits">Nos produits</Link>
               <Link to="/fabrication">Notre fabrication</Link>
-              <Soon>Actualité</Soon>
+              <Link to="/actualite">Actualité</Link>
             </div>
             <div className="fcol">
               <h4>Nos engagements</h4>

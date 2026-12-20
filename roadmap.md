@@ -7,7 +7,9 @@
 - [x] Nos produits : contenance, conditionnement et conservation fournis par le propriétaire et affichés (plus de pastille « À confirmer »).
 - [x] Page Qualité et certification : créée à l’identique des maquettes ordinateur et téléphone du paquet « qualité ».
 - [x] Page Fabrication : créée à l’identique des maquettes du paquet « fabrication », sans la pastille « Étapes à valider avec Babi » (retirée par le message de corrections).
-- [ ] Pages Actualité et Contact : en attente des contenus ; leurs liens et les boutons « Nous contacter » restent inactifs jusque-là.
+- [x] Page Actualité : créée à l’identique des maquettes ordinateur et téléphone du paquet « actualité » ; filtres par rubrique avec mise en page conservée.
+- [ ] Articles du journal : pages d’articles, recette complète et « Voir plus d’articles » inactifs en attendant les contenus du propriétaire.
+- [ ] Page Contact : en attente des contenus ; son lien et les boutons « Nous contacter » restent inactifs jusque-là.
 - [ ] Logo officiel haute définition : en attente du propriétaire.
 - [ ] Après la prochaine publication : supprimer les anciennes images inutilisées (atelier, engagement, équipe, inspire, homme au casque de l’ancienne page À propos, laboratoire), encore affichées par la version en ligne.
 - [ ] Plus tard : vidéo publicitaire cinématographique du produit.

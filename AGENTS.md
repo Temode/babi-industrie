@@ -34,3 +34,5 @@ use the editor.
 - Homepage styles live in `src/styles.css` under the `.bb` scope and copy the owner’s mockup reference values verbatim (hex, px) instead of theme tokens, because the owner requires a pixel-faithful reproduction.
 
 - Keep the shared site header and footer around the root Outlet, using `src/components/site-layout.tsx`, so all public pages use consistent navigation without duplicate markup.
+
+- Keep editorial collections (journal articles) as typed lists in `src/data/`, separate from route files, so entries can be added without touching page markup; move them to stored data once full article bodies arrive.

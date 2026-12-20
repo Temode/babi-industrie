@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as ActualiteRouteImport } from './routes/actualite'
 import { Route as FabricationRouteImport } from './routes/fabrication'
 import { Route as NosProduitsRouteImport } from './routes/nos-produits'
 import { Route as QualiteRouteImport } from './routes/qualite'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const AProposRoute = AProposRouteImport.update({
   id: '/a-propos',
   path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActualiteRoute = ActualiteRouteImport.update({
+  id: '/actualite',
+  path: '/actualite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FabricationRoute = FabricationRouteImport.update({
@@ -44,6 +50,7 @@ const QualiteRoute = QualiteRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/actualite': typeof ActualiteRoute
   '/fabrication': typeof FabricationRoute
   '/nos-produits': typeof NosProduitsRoute
   '/qualite': typeof QualiteRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/actualite': typeof ActualiteRoute
   '/fabrication': typeof FabricationRoute
   '/nos-produits': typeof NosProduitsRoute
   '/qualite': typeof QualiteRoute
@@ -59,19 +67,33 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/actualite': typeof ActualiteRoute
   '/fabrication': typeof FabricationRoute
   '/nos-produits': typeof NosProduitsRoute
   '/qualite': typeof QualiteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/a-propos' | '/fabrication' | '/nos-produits' | '/qualite'
+  fullPaths:
+    | '/'
+    | '/a-propos'
+    | '/actualite'
+    | '/fabrication'
+    | '/nos-produits'
+    | '/qualite'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/a-propos' | '/fabrication' | '/nos-produits' | '/qualite'
+  to:
+    | '/'
+    | '/a-propos'
+    | '/actualite'
+    | '/fabrication'
+    | '/nos-produits'
+    | '/qualite'
   id:
     | '__root__'
     | '/'
     | '/a-propos'
+    | '/actualite'
     | '/fabrication'
     | '/nos-produits'
     | '/qualite'
@@ -80,6 +102,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AProposRoute: typeof AProposRoute
+  ActualiteRoute: typeof ActualiteRoute
   FabricationRoute: typeof FabricationRoute
   NosProduitsRoute: typeof NosProduitsRoute
   QualiteRoute: typeof QualiteRoute
@@ -99,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/a-propos'
       fullPath: '/a-propos'
       preLoaderRoute: typeof AProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/actualite': {
+      id: '/actualite'
+      path: '/actualite'
+      fullPath: '/actualite'
+      preLoaderRoute: typeof ActualiteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fabrication': {
@@ -128,6 +158,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AProposRoute: AProposRoute,
+  ActualiteRoute: ActualiteRoute,
   FabricationRoute: FabricationRoute,
   NosProduitsRoute: NosProduitsRoute,
   QualiteRoute: QualiteRoute,

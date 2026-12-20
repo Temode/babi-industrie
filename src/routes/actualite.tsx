@@ -1,0 +1,107 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import rizgras from "@/assets/babi-rizgras.webp.asset.json";
+import { Soon } from "@/components/site-layout";
+import { articles, articlesDe, rubriques, type Article, type Rubrique } from "@/data/actualites";
+
+const title = "Actualité | Babi-Industrie";
+const description = "Le journal Babi : nouvelles de l’entreprise, recettes et conseils autour de la tomate.";
+export const Route = createFileRoute("/actualite")({
+  head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  component: News,
+});
+
+const ingredients = ["500 g de riz parfumé", "500 g de viande de bœuf", "2 sachets de double concentré Babi", "3 tomates fraîches", "2 oignons", "10 cl d’huile", "2 carottes et ¼ de chou", "Ail, piment, sel et poivre"];
+const Arrow = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
+const Check = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
+
+/* Les pages d’articles n’existent pas encore : cartes visibles mais inactives. */
+function Card({ a, mob = false }: { a: Article; mob?: boolean }) {
+  return <Soon className={mob ? "bn-card mob" : "bn-card"}>
+    <img className="im" src={a.image} alt={a.alt} width={400} height={280} loading="lazy" style={a.cadrage ? { objectPosition: a.cadrage } : undefined} />
+    <div>
+      <div className="bn-meta"><span className="bn-tg">{a.rubrique}</span><span className="dt">{a.date}</span></div>
+      <h3>{a.titre}</h3>
+      <span className="rd">{a.duree}</span>
+      <span className="d">{a.date}</span>
+    </div>
+  </Soon>;
+}
+
+function News() {
+  const [rubrique, setRubrique] = useState<Rubrique | "Tout">("Tout");
+  const [une, ...suite] = articles;
+  /* Rubrique choisie : chaque zone reste en place et ne garde que ses articles de la rubrique. */
+  const visibles = new Set(articlesDe(rubrique).map(a => a.id));
+  const grande = une && visibles.has(une.id) ? une : undefined;
+  const cote = suite.slice(0, 2).filter(a => visibles.has(a.id));
+  const reste = suite.slice(2).filter(a => visibles.has(a.id));
+  const zone = Boolean(grande) || cote.length > 0;
+
+  return <main className="bb-actualite">
+    <section className={zone ? "bn-mast" : "bn-mast sans-zone"}>
+      <div className="bb-wrap">
+        <nav className="bn-crumb" aria-label="Fil d’Ariane"><Link to="/">Accueil</Link><span aria-hidden="true">›</span><b aria-current="page">Actualité</b></nav>
+        <div className="top">
+          <h1>Le journal <em>Babi.</em></h1>
+          <div className="ed"><b>Décembre 2026</b><p>Nouvelles de l’entreprise, recettes et conseils autour de la tomate.</p></div>
+        </div>
+      </div>
+      <div className="bn-filters" role="group" aria-label="Filtrer par rubrique" data-testid="filtres">
+        {(["Tout", ...rubriques] as const).map(r => <button key={r} type="button" aria-pressed={rubrique === r} onClick={() => setRubrique(r)}>{r}</button>)}
+      </div>
+      {zone && <div className={grande ? "bn-une" : "bn-une sans-une"}>
+        {grande && <div className="bn-feat">
+          <img className="im" src={grande.image} alt={grande.alt} width={816} height={600} fetchPriority="high" />
+          <div className="c">
+            <div className="bn-meta"><span className="bn-tg">{grande.rubrique}</span><span>{grande.date}<span className="bb-d"> · {grande.duree}</span></span></div>
+            <h2>{grande.titre}</h2>
+            <p>Nos produits, notre fabrication et nos engagements qualité, réunis en un seul endroit<span className="bb-d"> pour nos clients, nos partenaires et nos futurs collaborateurs</span>.</p>
+            <Soon className="more">Lire l’article <Arrow /></Soon>
+          </div>
+        </div>}
+        <div className="bn-side">
+          {cote.map(a => <Soon key={a.id} className="sm">
+            <img src={a.image} alt={a.alt} width={400} height={200} style={a.cadrage ? { objectPosition: a.cadrage } : undefined} />
+            <div className="b"><div className="bn-meta"><span className="bn-tg">{a.rubrique}</span><span>{a.duree}</span></div><h3>{a.titre}</h3></div>
+          </Soon>)}
+        </div>
+      </div>}
+    </section>
+
+    <section className="bn-recipe">
+      <div className="g">
+        <div className="bn-plate">
+          <img src={rizgras.url} alt="Riz gras garni de brochettes de viande" width={560} height={560} loading="lazy" />
+          <div className="tag"><span>Recette<br />de la<br />semaine</span></div>
+        </div>
+        <div>
+          <span className="bb-kicker">Recette</span>
+          <h2>Riz gras au double concentré Babi.</h2>
+          <div className="bn-chips">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>1 h 15</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" /><path className="bb-d" d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-3-2-5.4-4.5-5.9" /></svg>6 personnes</span>
+            <span><Check />Facile</span>
+          </div>
+          <div className="bn-ing">
+            <h3>Ingrédients</h3>
+            <ul>{ingredients.map(i => <li key={i}><Check /><span>{i}</span></li>)}</ul>
+          </div>
+          <Soon className="bb-btn white">Voir la recette complète <Arrow /></Soon>
+        </div>
+      </div>
+    </section>
+
+    <section className="bn-all">
+      <div className="bb-wrap">
+        <div className="head"><span className="bb-kicker">Tous les articles</span><h2>À lire aussi.</h2></div>
+        <div className="bn-grid" data-testid="articles">
+          {cote.map(a => <Card key={a.id} a={a} mob />)}
+          {reste.map(a => <Card key={a.id} a={a} />)}
+        </div>
+        {reste.length === 0 && <p className={cote.length ? "bn-vide ordi" : "bn-vide"}>Aucun autre article dans cette rubrique pour le moment.</p>}
+        <div className="bn-more"><Soon className="bb-btn red">Voir plus d’articles</Soon></div>
+      </div>
+    </section>
+  </main>;
+}
