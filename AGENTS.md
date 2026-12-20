@@ -39,4 +39,4 @@ use the editor.
 
 - Team access is an allow-list (`equipe_membres`) with roles in `user_roles`; member and role changes go only through the `equipe_*` database functions, because sign-up must stay closed to unlisted addresses and one administrator must always remain.
 
-- Article photos sit in the private `articles` storage bucket and are served by `/api/public/photos/*`, because the workspace blocks public buckets.
+- Article photos sit in the private `articles` storage bucket and are served by exact name through `/api/public/photos/*`, because the workspace blocks public buckets and listing the bucket must stay limited to team members.

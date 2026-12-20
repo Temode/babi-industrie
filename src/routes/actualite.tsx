@@ -83,7 +83,7 @@ function News() {
           <div className="c">
             <div className="bn-meta"><span className="bn-tg">{grande.rubrique}</span><span>{grande.date}<span className="bb-d"> · {grande.duree}</span></span></div>
             <h2>{grande.titre}</h2>
-            {grande.chapo && <p>{grande.chapo}</p>}
+            {grande.chapo && <p className="max-lg:line-clamp-3">{grande.chapo}</p>}
             <LienArticle id={grande.id} actif={grande.aPage} className="more">Lire l’article <Arrow /></LienArticle>
           </div>
         </div>}

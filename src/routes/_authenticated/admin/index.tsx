@@ -53,7 +53,7 @@ function Articles() {
               <Badge variant={a.statut === "publie" ? "default" : "secondary"}>{a.statut === "publie" ? "Publié" : "Brouillon"}</Badge>
               {a.a_la_une && <Badge variant="outline">À la une</Badge>}
               {a.recette_semaine && <Badge variant="outline">Recette de la semaine</Badge>}
-              {!a.a_page && <Badge variant="outline">Sans texte : carte non cliquable</Badge>}
+              {!a.a_page && <Badge variant="outline">Sans texte : carte non cliquable</Badge>}
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -64,7 +64,7 @@ function Articles() {
               <AlertDialogTrigger asChild><Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">Supprimer</Button></AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>Supprimer cet article ?</AlertDialogTitle>
+                  <AlertDialogTitle>Supprimer cet article ?</AlertDialogTitle>
                   <AlertDialogDescription>« {titreComplet(a)} » sera retiré du site et du back-office. Cette action est définitive.</AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>

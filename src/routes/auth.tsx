@@ -45,7 +45,8 @@ function Connexion() {
         if (error) {
           setErreur(/database error|non autoris/i.test(error.message)
             ? "Cette adresse ne fait pas partie de l’équipe. Demandez à un administrateur de vous ajouter."
-            : /password/i.test(error.message) ? "Ce mot de passe est trop simple ou trop connu. Choisissez-en un autre." : "La création du compte n’a pas abouti. Réessayez dans un instant.");
+            : /password/i.test(error.message) ? "Ce mot de passe est trop simple ou trop connu. Choisissez-en un autre."
+            : /invalid/i.test(error.message) ? "Cette adresse e-mail n’est pas valide." : "La création du compte n’a pas abouti. Réessayez dans un instant.");
           return;
         }
         if (data.session) { void navigate({ to: "/admin", replace: true }); return; }
@@ -82,9 +83,9 @@ function Connexion() {
         </Button>
       </form>
       <div className="mt-6 flex flex-col gap-2 text-sm">
-        {mode !== "connexion" && <button type="button" className="text-left font-medium text-primary underline-offset-4 hover:underline" onClick={() => changer("connexion")}>J’ai déjà un compte : me connecter</button>}
-        {mode !== "premiere" && <button type="button" className="text-left font-medium text-primary underline-offset-4 hover:underline" onClick={() => changer("premiere")}>Première connexion : créer mon mot de passe</button>}
-        {mode !== "oubli" && <button type="button" className="text-left font-medium text-primary underline-offset-4 hover:underline" onClick={() => changer("oubli")}>Mot de passe oublié ?</button>}
+        {mode !== "connexion" && <button type="button" className="text-left font-medium text-primary underline-offset-4 hover:underline" onClick={() => changer("connexion")}>J’ai déjà un compte : me connecter</button>}
+        {mode !== "premiere" && <button type="button" className="text-left font-medium text-primary underline-offset-4 hover:underline" onClick={() => changer("premiere")}>Première connexion : créer mon mot de passe</button>}
+        {mode !== "oubli" && <button type="button" className="text-left font-medium text-primary underline-offset-4 hover:underline" onClick={() => changer("oubli")}>Mot de passe oublié ?</button>}
       </div>
     </div>
   </main>;

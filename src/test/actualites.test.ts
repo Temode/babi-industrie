@@ -97,6 +97,11 @@ describe("Formulaire du back-office", () => {
     expect(ligneDe(f, "brouillon").etapes).toEqual([]);
     expect(ligneDe({ ...f, rubrique: "Recettes" }, "brouillon").corps).toEqual([]);
   });
+  it("met une espace insécable avant « : », « ? » et « ! » dans les textes enregistrés", () => {
+    const f = { ...formulaireVide("2026-12-20"), titre: "Double concentré : comment bien le doser ?", corps: [{ type: "p" as const, texte: "Quelle recette !" }] };
+    expect(ligneDe(f, "brouillon").titre).toBe("Double concentré\u00a0: comment bien le doser\u00a0?");
+    expect(ligneDe(f, "brouillon").corps).toEqual([{ type: "p", texte: "Quelle recette\u00a0!" }]);
+  });
   it("tire l’adresse de l’article de son titre", () => {
     expect(slugDe("Sauce arachide\u00a0: la recette de tous les jours")).toBe("sauce-arachide-la-recette-de-tous-les-jours");
     expect(slugDe("Bœuf à l’étouffée !")).toBe("boeuf-a-l-etouffee");

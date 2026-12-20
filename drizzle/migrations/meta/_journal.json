@@ -15,6 +15,20 @@
       "when": 1797773142937,
       "tag": "0001_photos_articles",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797773716716,
+      "tag": "0002_verification_temporaire_comptes",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797773779217,
+      "tag": "0003_photos_et_acces_resserres",
+      "breakpoints": true
     }
   ]
 }

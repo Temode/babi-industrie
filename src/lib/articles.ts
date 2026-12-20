@@ -176,21 +176,26 @@ export function erreursDe(f: Formulaire, statut: Statut): string[] {
   return e;
 }
 
+/** Typographie française : espace insécable avant « : », « ? » et « ! ». */
+export function typo(texte: string): string {
+  return texte.trim().replace(/ ([:?!])/g, "\u00a0$1");
+}
 function blocRempli(b: Bloc): boolean {
   return b.type === "liens" ? b.liens.length > 0 : b.texte.trim() !== "";
 }
 /** Valeurs à enregistrer : les lignes vides sont retirées, et seul le contenu du gabarit de la rubrique est gardé. */
 export function ligneDe(f: Formulaire, statut: Statut) {
   const recette = f.rubrique === "Recettes";
-  const corps = recette ? [] : f.corps.map(b => b.type === "liens" ? { ...b, liens: b.liens.filter(l => l.libelle.trim()) } : b).filter(blocRempli);
+  const corps = recette ? [] : f.corps.map((b): Bloc => b.type === "liens" ? { ...b, liens: b.liens.filter(l => l.libelle.trim()).map(l => ({ ...l, libelle: typo(l.libelle) })) }
+    : b.type === "citation" ? { ...b, texte: typo(b.texte), auteur: typo(b.auteur) } : { ...b, texte: typo(b.texte) }).filter(blocRempli);
   return {
-    rubrique: f.rubrique, titre: f.titre.trim(), titre_rouge: f.titreRouge.trim(), date_parution: f.date, duree: f.duree.trim(),
-    image_url: f.image, image_alt: f.alt.trim(), cadrage: f.cadrage, legende: recette ? "" : f.legende.trim(), chapo: f.chapo.trim(),
+    rubrique: f.rubrique, titre: typo(f.titre), titre_rouge: typo(f.titreRouge), date_parution: f.date, duree: f.duree.trim(),
+    image_url: f.image, image_alt: f.alt.trim(), cadrage: f.cadrage, legende: recette ? "" : typo(f.legende), chapo: typo(f.chapo),
     auteur: f.auteur.trim() || AUTEUR_DEFAUT, lieu: f.lieu.trim() || LIEU_DEFAUT, corps,
     personnes: recette ? f.personnes.trim() : "", difficulte: recette ? f.difficulte.trim() : "",
-    ingredients: recette ? f.ingredients.filter(i => i.nom.trim() || i.quantite.trim()) : [],
-    titre_etapes: recette ? f.titreEtapes.trim() : "", titre_etapes_rouge: recette ? f.titreEtapesRouge.trim() : "",
-    etapes: recette ? f.etapes.filter(x => x.titre.trim() || x.texte.trim()) : [], astuce: recette ? f.astuce.trim() : "",
+    ingredients: recette ? f.ingredients.filter(i => i.nom.trim() || i.quantite.trim()).map(i => ({ quantite: i.quantite.trim(), nom: typo(i.nom) })) : [],
+    titre_etapes: recette ? typo(f.titreEtapes) : "", titre_etapes_rouge: recette ? typo(f.titreEtapesRouge) : "",
+    etapes: recette ? f.etapes.filter(x => x.titre.trim() || x.texte.trim()).map(x => ({ titre: typo(x.titre), texte: typo(x.texte) })) : [], astuce: recette ? typo(f.astuce) : "",
     statut,
   };
 }

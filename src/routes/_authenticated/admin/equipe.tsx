@@ -87,7 +87,7 @@ function Equipe() {
           <AlertDialogTrigger asChild><Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">Retirer</Button></AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Retirer ce membre ?</AlertDialogTitle>
+              <AlertDialogTitle>Retirer ce membre ?</AlertDialogTitle>
               <AlertDialogDescription>{m.email} n’aura plus accès au back-office.</AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

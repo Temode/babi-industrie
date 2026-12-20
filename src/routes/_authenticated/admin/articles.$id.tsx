@@ -142,7 +142,7 @@ function Editeur({ ligne }: { ligne: Ligne | null }) {
     <div className="mt-6 space-y-6">
       <Section titre="L’essentiel">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Champ id="rubrique" label="Rubrique" aide={recette ? "Une recette utilise la page « Recette » : ingrédients, étapes, astuce." : "Cette rubrique utilise la page « Article » : texte, intertitres, citation."}>
+          <Champ id="rubrique" label="Rubrique" aide={recette ? "Une recette utilise la page « Recette » : ingrédients, étapes, astuce." : "Cette rubrique utilise la page « Article » : texte, intertitres, citation."}>
             <Select value={f.rubrique} onValueChange={v => maj("rubrique", rubriqueDe(v))}>
               <SelectTrigger id="rubrique"><SelectValue /></SelectTrigger>
               <SelectContent>{rubriques.map(r => <SelectItem key={r} value={r}>{r}</SelectItem>)}</SelectContent>
