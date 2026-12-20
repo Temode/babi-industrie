@@ -9,7 +9,7 @@ export function Soon({ className, children }: { className?: string; children: Re
 function MenuLink({ name, mobile = false, close }: { name: string; mobile?: boolean; close?: () => void }) {
   const path = useRouterState({ select: s => s.location.pathname });
   const content = <>{name}{mobile && <span aria-hidden="true">→</span>}</>;
-  const to = name === "Accueil" ? "/" : name === "À propos" ? "/a-propos" : name === "Nos produits" ? "/nos-produits" : name === "Fabrication" ? "/fabrication" : name === "Qualité" ? "/qualite" : name === "Actualité" ? "/actualite" : null;
+  const to = name === "Accueil" ? "/" : name === "À propos" ? "/a-propos" : name === "Nos produits" ? "/nos-produits" : name === "Fabrication" ? "/fabrication" : name === "Qualité" ? "/qualite" : name === "Actualité" ? "/actualite" : name === "Contact" ? "/contact" : null;
   if (to) {
     return <Link to={to} className={path === to ? "on" : ""} aria-current={path === to ? "page" : undefined} onClick={close}>{content}</Link>;
   }
@@ -34,7 +34,7 @@ export function SiteHeader() {
           <div className="bb-menu">
             {menu.map(name => <MenuLink key={name} name={name} />)}
           </div>
-          <Soon className="bb-btn red bb-nav-cta">Nous contacter</Soon>
+          <Link to="/contact" className="bb-btn red bb-nav-cta">Nous contacter</Link>
           <button
             type="button"
             className="bb-burger"
@@ -66,7 +66,7 @@ export function SiteHeader() {
             {menu.map(name => <MenuLink key={name} name={name} mobile close={() => setOpen(false)} />)}
           </div>
           <div className="bb-mobile-bottom">
-            <Soon className="bb-btn red">Nous contacter <span aria-hidden="true">↗</span></Soon>
+            <Link to="/contact" className="bb-btn red" onClick={() => setOpen(false)}>Nous contacter <span aria-hidden="true">↗</span></Link>
             <p>Babi-Industrie · République de Guinée</p>
           </div>
         </div>
@@ -101,12 +101,12 @@ export function SiteFooter() { return (
             <div className="fcta">
               <h3>Échangeons.</h3>
               <p>Découvrez notre entreprise et nos engagements.</p>
-              <Soon className="bb-btn white">
+              <Link to="/contact" className="bb-btn white">
                 Nous contacter{" "}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                   <path d="M7 17L17 7M9 7h8v8" />
                 </svg>
-              </Soon>
+              </Link>
             </div>
           </div>
           <div className="legal">

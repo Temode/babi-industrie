@@ -5,7 +5,7 @@ import { Soon } from "@/components/site-layout";
 import { articles, articlesDe, rubriques, type Article, type Rubrique } from "@/data/actualites";
 
 const title = "Actualité | Babi-Industrie";
-const description = "Le journal Babi : nouvelles de l’entreprise, recettes et conseils autour de la tomate.";
+const description = "Le journal Babi : nouvelles de l’entreprise, recettes et conseils autour de la tomate.";
 export const Route = createFileRoute("/actualite")({
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: News,

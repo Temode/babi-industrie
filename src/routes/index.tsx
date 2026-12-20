@@ -10,7 +10,7 @@ import ligne from "@/assets/babi-ligne.webp.asset.json";
 
 const title = "Babi-Industrie | L’excellence, du champ à la table";
 const description =
-  "Babi-Industrie, transformation alimentaire en Guinée : des produits de qualité supérieure, respectueux de la santé et de l’environnement.";
+  "Babi-Industrie, transformation alimentaire en Guinée : des produits de qualité supérieure, respectueux de la santé et de l’environnement.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -218,10 +218,10 @@ function Index() {
                 B<i>!</i>
               </div>
               <h2>
-                B! PACT : notre engagement pour le <span style={{ whiteSpace: "nowrap" }}>bien-être</span> de tous.
+                B! PACT : notre engagement pour le <span style={{ whiteSpace: "nowrap" }}>bien-être</span> de tous.
               </h2>
               <p className="bb-lead">
-                Nous plaçons la qualité et le bien-être au cœur de notre mission : nos produits, nos équipes et notre
+                Nous plaçons la qualité et le bien-être au cœur de notre mission : nos produits, nos équipes et notre
                 environnement.
               </p>
               <div className="eng">

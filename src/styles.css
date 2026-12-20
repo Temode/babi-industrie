@@ -880,3 +880,96 @@ body { font-family: var(--font-sans); }
   .bn-mast.sans-zone + .bn-recipe { margin-top: 56px; }
   .bn-vide { margin-top: 24px; font-size: 16px; }
 }
+
+/* CONTACT — valeurs reprises telles quelles du code de référence (1440 px puis 390 px). */
+.bc-crumb { display: flex; gap: 10px; font-size: 15px; font-weight: 500; color: var(--ink2); }
+.bc-crumb b { color: var(--navy); font-weight: 700; }
+.bc-ct { padding: 40px 0 140px; }
+.bc-ct .g { display: grid; grid-template-columns: 1fr 660px; grid-template-rows: auto 1fr; column-gap: 80px; margin-top: 40px; align-items: start; }
+.bc-ct .intro { grid-column: 1; grid-row: 1; min-width: 0; }
+.bc-form { grid-column: 2; grid-row: 1 / span 2; }
+.bc-coords { grid-column: 1; grid-row: 2; }
+.bb .bc-ct h1 { font-size: 112px; line-height: .9; letter-spacing: -.055em; font-weight: 800; color: var(--navy); margin: 24px 0 28px; white-space: nowrap; }
+.bc-ct h1 em { font-style: normal; color: var(--red); }
+.bc-ct .intro .bb-lead { max-width: 470px; }
+.bc-coords { margin-top: 48px; border-top: 1.5px solid rgba(44,66,133,.18); }
+.bc-coords div { display: flex; gap: 18px; align-items: center; padding: 20px 0; border-bottom: 1.5px solid rgba(44,66,133,.18); }
+.bc-coords svg { width: 48px; height: 48px; padding: 12px; border-radius: 14px; background: var(--red); stroke: #fff; fill: none; stroke-width: 2; flex: none; }
+.bc-coords small { display: block; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); }
+.bc-coords b { display: block; font-size: 21px; font-weight: 700; color: var(--navy); margin-top: 3px; letter-spacing: -.01em; }
+.bc-form { background: var(--navy); border-radius: 40px; padding: 48px 48px 50px; color: #fff; }
+.bb .bc-form h2 { color: #fff; font-size: 40px; }
+.bc-form .sub { font-size: 17px; color: #D3DAEE; margin-top: 10px; }
+.bc-form .lbl { display: block; font-size: 15px; font-weight: 700; margin: 28px 0 12px; color: #fff; }
+.bc-form .subj { display: flex; flex-wrap: wrap; gap: 10px; }
+.bc-form .subj button { height: 44px; padding: 0 18px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45); display: inline-flex; align-items: center; font-size: 15px; font-weight: 700; color: #fff; cursor: pointer; }
+.bc-form .subj button.on { background: var(--red); box-shadow: none; }
+.bc-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.bc-form .f { display: block; }
+.bc-form .f .lbl { margin: 22px 0 8px; font-size: 14px; font-weight: 600; color: #D3DAEE; }
+.bc-form input, .bc-form textarea { display: block; width: 100%; height: 56px; border-radius: 16px; background: #fff; padding: 0 18px; font-size: 16px; color: var(--ink); border: 0; }
+.bc-form textarea { height: 150px; padding-top: 17px; padding-bottom: 17px; resize: none; }
+.bc-form input::placeholder, .bc-form textarea::placeholder { color: #5E6678; opacity: 1; }
+.bc-form input:focus-visible, .bc-form textarea:focus-visible { outline: 3px solid #FF8FA3; outline-offset: 2px; }
+.bc-form [aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--red); }
+.bc-form .err { display: block; margin-top: 8px; font-size: 14px; font-weight: 600; color: #FFE8EC; }
+.bc-form .send { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; }
+.bc-form .send p { font-size: 14px; color: #C2CBE3; max-width: 300px; line-height: 1.45; }
+.bc-form .send .bb-btn { height: 58px; padding: 0 30px; cursor: pointer; }
+.bc-note { margin-top: 22px; padding: 16px 18px; border-radius: 16px; background: var(--navy-d); font-size: 15px; line-height: 1.5; color: #fff; }
+.bb .bc-note a { text-decoration: underline; font-weight: 700; }
+.bc-done svg { width: 64px; height: 64px; padding: 16px; border-radius: 50%; background: var(--red); stroke: #fff; fill: none; stroke-width: 2.5; margin-bottom: 28px; }
+.bc-done .sub { max-width: 440px; line-height: 1.5; }
+.bc-done .bb-btn { margin-top: 32px; color: #fff; cursor: pointer; }
+.bc-faq { padding: 0 0 150px; }
+.bc-faq .g { display: grid; grid-template-columns: 420px 1fr; gap: 100px; }
+.bc-faq h2 { margin-top: 20px; }
+.bc-faq h2 em { font-style: normal; color: var(--red); }
+.bc-faq .q { border-top: 1.5px solid rgba(44,66,133,.18); padding: 26px 0; }
+.bc-faq .q:last-child { border-bottom: 1.5px solid rgba(44,66,133,.18); }
+.bc-faq .qt { display: flex; justify-content: space-between; align-items: center; gap: 24px; width: 100%; text-align: left; cursor: pointer; }
+.bc-faq .qt b { font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -.015em; }
+.bc-faq .pm { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 22px; font-weight: 700; color: var(--navy); box-shadow: inset 0 0 0 1.5px rgba(44,66,133,.3); }
+.bc-faq .q.open .pm { background: var(--red); color: #fff; box-shadow: none; }
+.bc-faq .q p { font-size: 17px; line-height: 1.6; color: var(--ink2); margin-top: 12px; max-width: 640px; }
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .bc-ct .g { grid-template-columns: 1fr 560px; column-gap: 48px; }
+  .bb .bc-ct h1 { font-size: 7.2vw; }
+  .bc-form { padding: 40px 36px 42px; }
+  .bc-coords b { font-size: 19px; }
+  .bc-faq .g { grid-template-columns: 340px 1fr; gap: 64px; }
+}
+@media (max-width: 1023.98px) {
+  .bc-crumb { gap: 8px; font-size: 14px; margin: 14px 0 18px; }
+  .bc-ct { padding: 0; }
+  .bc-ct .g { display: block; margin-top: 0; }
+  .bb .bc-ct h1 { font-size: 68px; line-height: .92; margin: 16px 0 16px; }
+  .bc-ct .intro .bb-lead { max-width: none; }
+  .bc-form { border-radius: 32px; margin: 30px -10px 0; padding: 34px 18px 22px; }
+  .bb .bc-form h2 { font-size: 32px; }
+  .bc-form .sub { font-size: 16px; margin-top: 8px; }
+  .bc-form .lbl { margin: 22px 0 10px; }
+  .bc-form .subj { gap: 8px; }
+  .bc-form .subj button { height: 40px; padding: 0 14px; font-size: 14px; }
+  .bc-form .row2 { grid-template-columns: 1fr; gap: 0; }
+  .bc-form .f .lbl { margin: 16px 0 8px; }
+  .bc-form input, .bc-form textarea { height: 54px; border-radius: 14px; padding-left: 16px; padding-right: 16px; }
+  .bc-form textarea { height: 130px; padding-top: 16px; padding-bottom: 16px; }
+  .bc-form .send { display: flex; flex-direction: column-reverse; align-items: stretch; margin-top: 22px; }
+  .bc-form .send p { max-width: none; margin-top: 14px; text-align: center; }
+  .bc-form .send .bb-btn { height: 56px; padding: 0; }
+  .bc-done { padding-bottom: 34px; }
+  .bc-coords { margin-top: 34px; }
+  .bc-coords div { gap: 14px; padding: 16px 0; }
+  .bc-coords svg { width: 44px; height: 44px; padding: 11px; border-radius: 13px; }
+  .bc-coords small { font-size: 13px; }
+  .bc-coords b { font-size: 17px; margin-top: 2px; letter-spacing: normal; }
+  .bc-faq { padding: 64px 0 72px; }
+  .bc-faq .g { display: block; }
+  .bc-faq h2 { margin: 20px 0 22px; }
+  .bc-faq .q { padding: 18px 0; }
+  .bc-faq .qt { gap: 16px; }
+  .bc-faq .qt b { font-size: 18px; line-height: 1.3; letter-spacing: normal; }
+  .bc-faq .pm { width: 36px; height: 36px; font-size: 20px; }
+  .bc-faq .q p { font-size: 16px; line-height: 1.55; margin-top: 10px; max-width: none; }
+}

@@ -9,7 +9,10 @@
 - [x] Page Fabrication : créée à l’identique des maquettes du paquet « fabrication », sans la pastille « Étapes à valider avec Babi » (retirée par le message de corrections).
 - [x] Page Actualité : créée à l’identique des maquettes ordinateur et téléphone du paquet « actualité » ; filtres par rubrique avec mise en page conservée.
 - [ ] Articles du journal : pages d’articles, recette complète et « Voir plus d’articles » inactifs en attendant les contenus du propriétaire.
-- [ ] Page Contact : en attente des contenus ; son lien et les boutons « Nous contacter » restent inactifs jusque-là.
+- [x] Page Contact : créée à l’identique des maquettes ordinateur et téléphone du paquet « contact » ; boutons « Nous contacter » et lien « Contact » reliés ; FAQ avec les réponses du propriétaire.
+- [ ] Formulaire de contact : envoi des demandes par e-mail à l’adresse de contact de Babi, en attente de la configuration du domaine par le propriétaire ; d’ici là le formulaire n’envoie rien et renvoie vers le téléphone et l’e-mail. Afficher alors la confirmation à la place du formulaire.
+- [ ] Contact : confirmer le numéro de téléphone, l’orthographe de l’adresse e-mail (avec ou sans tiret) et le sort de « joignez votre CV » (pas de champ fichier dans la maquette).
+- [x] Typographie : espace insécable avant « : », « ? » et « ! » sur toutes les pages.
 - [ ] Logo officiel haute définition : en attente du propriétaire.
 - [ ] Après la prochaine publication : supprimer les anciennes images inutilisées (atelier, engagement, équipe, inspire, homme au casque de l’ancienne page À propos, laboratoire), encore affichées par la version en ligne.
 - [ ] Plus tard : vidéo publicitaire cinématographique du produit.

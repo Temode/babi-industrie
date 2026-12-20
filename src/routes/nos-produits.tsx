@@ -2,10 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import tomate from "@/assets/babi-tomate.webp.asset.json";
 import machine from "@/assets/babi-machine.webp.asset.json";
 import production from "@/assets/babi-production.asset.json";
-import { Soon } from "@/components/site-layout";
 
 const title = "Nos produits | Babi-Industrie";
-const description = "Le double concentré de tomate Babi, en sachet et en seau : pour la cuisine de chaque jour comme pour les grandes quantités.";
+const description = "Le double concentré de tomate Babi, en sachet et en seau : pour la cuisine de chaque jour comme pour les grandes quantités.";
 export const Route = createFileRoute("/nos-produits")({
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Products,
@@ -64,9 +63,9 @@ function Products() {
       <div className="box">
         <div>
           <span className="bb-kicker">Professionnels</span>
-          <h2>Vous souhaitez distribuer les produits Babi ?</h2>
-          <p>Grossistes, commerçants, restaurateurs : parlons de vos besoins.</p>
-          <Soon className="bb-btn white">Nous contacter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></Soon>
+          <h2>Vous souhaitez distribuer les produits Babi ?</h2>
+          <p>Grossistes, commerçants, restaurateurs : parlons de vos besoins.</p>
+          <Link to="/contact" className="bb-btn white">Nous contacter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></Link>
         </div>
         <div className="side">
           {clients.map(c => <div key={c.nom}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={c.d} /></svg>{c.nom}</div>)}

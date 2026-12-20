@@ -5,7 +5,7 @@ import equipe from "@/assets/babi-equipe-ligne.webp.asset.json";
 import { Soon } from "@/components/site-layout";
 
 const title = "À propos | Babi-Industrie";
-const description = "Découvrez Babi-Industrie : la qualité au cœur de nos produits et de nos processus, entre innovation, excellence et durabilité.";
+const description = "Découvrez Babi-Industrie : la qualité au cœur de nos produits et de nos processus, entre innovation, excellence et durabilité.";
 export const Route = createFileRoute("/a-propos")({
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: About,
@@ -23,13 +23,13 @@ function About() {
       <div className="bb-wrap">
         <nav className="ba-crumb" aria-label="Fil d’Ariane"><Link to="/">Accueil</Link><span aria-hidden="true">›</span><b aria-current="page">À propos</b></nav>
         <span className="bb-kicker">Notre entreprise</span>
-        <h1>Babi-Industrie : <em>la qualité</em> au cœur de nos produits et de nos processus.</h1>
+        <h1>Babi-Industrie : <em>la qualité</em> au cœur de nos produits et de nos processus.</h1>
       </div>
       <div className="bb-wrap ba-band">
         <img src={machine.url} width={1085} height={822} fetchPriority="high" alt="Opérateur sur une ligne de conditionnement Babi" />
         <div className="ba-card">
           <span className="bb-kicker">Découvrir Babi</span>
-          <p>Chez Babi-Industrie, notre engagement envers l’excellence repose sur trois principes fondamentaux : qualité, innovation et durabilité.</p>
+          <p>Chez Babi-Industrie, notre engagement envers l’excellence repose sur trois principes fondamentaux : qualité, innovation et durabilité.</p>
         </div>
       </div>
     </section>

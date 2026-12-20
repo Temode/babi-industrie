@@ -6,7 +6,7 @@ import machine from "@/assets/babi-machine.webp.asset.json";
 import production from "@/assets/babi-production.asset.json";
 
 const title = "Fabrication | Babi-Industrie";
-const description = "De la tomate au produit fini : les cinq étapes de fabrication du double concentré de tomate Babi, de la réception des fruits à l’expédition.";
+const description = "De la tomate au produit fini : les cinq étapes de fabrication du double concentré de tomate Babi, de la réception des fruits à l’expédition.";
 export const Route = createFileRoute("/fabrication")({
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Making,

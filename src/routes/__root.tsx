@@ -86,12 +86,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Babi-industrie" },
       {
         name: "description",
-        content: "Babi-Industrie : l’excellence dans la transformation alimentaire en Guinée.",
+        content: "Babi-Industrie : l’excellence dans la transformation alimentaire en Guinée.",
       },
       { property: "og:title", content: "Babi-industrie" },
       {
         property: "og:description",
-        content: "Babi-Industrie : l’excellence dans la transformation alimentaire en Guinée.",
+        content: "Babi-Industrie : l’excellence dans la transformation alimentaire en Guinée.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
