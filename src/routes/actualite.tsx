@@ -1,13 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
 import rizgras from "@/assets/babi-rizgras.webp.asset.json";
+import { LienArticle } from "@/components/lien-article";
 import { Soon } from "@/components/site-layout";
-import { articles, articlesDe, rubriques, type Article, type Rubrique } from "@/data/actualites";
+import { articles, articlesDe, recetteSemaine, rubriques, type Article, type Rubrique } from "@/data/actualites";
 
 const title = "Actualité | Babi-Industrie";
 const description = "Le journal Babi : nouvelles de l’entreprise, recettes et conseils autour de la tomate.";
 export const Route = createFileRoute("/actualite")({
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  /* Rubrique choisie dans l’adresse : « Toutes les recettes » ouvre le journal déjà filtré. */
+  validateSearch: (search: Record<string, unknown>): { rubrique?: Rubrique } => {
+    const r = rubriques.find(x => x === search["rubrique"]);
+    return r ? { rubrique: r } : {};
+  },
   component: News,
 });
 
@@ -15,9 +20,9 @@ const ingredients = ["500 g de riz parfumé", "500 g de viande de bœuf", "2 sac
 const Arrow = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 const Check = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
 
-/* Les pages d’articles n’existent pas encore : cartes visibles mais inactives. */
+/* Une carte ouvre la page de son article ; elle reste inactive tant que cette page n’existe pas. */
 function Card({ a, mob = false }: { a: Article; mob?: boolean }) {
-  return <Soon className={mob ? "bn-card mob" : "bn-card"}>
+  return <LienArticle id={a.id} className={mob ? "bn-card mob" : "bn-card"}>
     <img className="im" src={a.image} alt={a.alt} width={400} height={280} loading="lazy" style={a.cadrage ? { objectPosition: a.cadrage } : undefined} />
     <div>
       <div className="bn-meta"><span className="bn-tg">{a.rubrique}</span><span className="dt">{a.date}</span></div>
@@ -25,11 +30,13 @@ function Card({ a, mob = false }: { a: Article; mob?: boolean }) {
       <span className="rd">{a.duree}</span>
       <span className="d">{a.date}</span>
     </div>
-  </Soon>;
+  </LienArticle>;
 }
 
 function News() {
-  const [rubrique, setRubrique] = useState<Rubrique | "Tout">("Tout");
+  const rubrique = Route.useSearch().rubrique ?? "Tout";
+  const navigate = Route.useNavigate();
+  const setRubrique = (r: Rubrique | "Tout") => void navigate({ to: ".", search: r === "Tout" ? {} : { rubrique: r }, replace: true, resetScroll: false });
   const [une, ...suite] = articles;
   /* Rubrique choisie : chaque zone reste en place et ne garde que ses articles de la rubrique. */
   const visibles = new Set(articlesDe(rubrique).map(a => a.id));
@@ -52,19 +59,19 @@ function News() {
       </div>
       {zone && <div className={grande ? "bn-une" : "bn-une sans-une"}>
         {grande && <div className="bn-feat">
-          <img className="im" src={grande.image} alt={grande.alt} width={816} height={600} fetchPriority="high" />
+          <LienArticle id={grande.id} className="imlink" decoratif><img className="im" src={grande.image} alt={grande.alt} width={816} height={600} fetchPriority="high" /></LienArticle>
           <div className="c">
             <div className="bn-meta"><span className="bn-tg">{grande.rubrique}</span><span>{grande.date}<span className="bb-d"> · {grande.duree}</span></span></div>
             <h2>{grande.titre}</h2>
             <p>Nos produits, notre fabrication et nos engagements qualité, réunis en un seul endroit<span className="bb-d"> pour nos clients, nos partenaires et nos futurs collaborateurs</span>.</p>
-            <Soon className="more">Lire l’article <Arrow /></Soon>
+            <LienArticle id={grande.id} className="more">Lire l’article <Arrow /></LienArticle>
           </div>
         </div>}
         <div className="bn-side">
-          {cote.map(a => <Soon key={a.id} className="sm">
+          {cote.map(a => <LienArticle key={a.id} id={a.id} className="sm">
             <img src={a.image} alt={a.alt} width={400} height={200} style={a.cadrage ? { objectPosition: a.cadrage } : undefined} />
             <div className="b"><div className="bn-meta"><span className="bn-tg">{a.rubrique}</span><span>{a.duree}</span></div><h3>{a.titre}</h3></div>
-          </Soon>)}
+          </LienArticle>)}
         </div>
       </div>}
     </section>
@@ -87,7 +94,7 @@ function News() {
             <h3>Ingrédients</h3>
             <ul>{ingredients.map(i => <li key={i}><Check /><span>{i}</span></li>)}</ul>
           </div>
-          <Soon className="bb-btn white">Voir la recette complète <Arrow /></Soon>
+          <LienArticle id={recetteSemaine.id} className="bb-btn white">Voir la recette complète <Arrow /></LienArticle>
         </div>
       </div>
     </section>

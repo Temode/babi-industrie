@@ -27,6 +27,10 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/actualite").at(-1)?.routeId).toBe("/actualite");
   });
+  it("matches an article page at /actualite/riz-gras", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/actualite/riz-gras").at(-1)?.routeId).toBe("/actualite_/$slug");
+  });
   it("matches the Contact page at /contact", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/contact").at(-1)?.routeId).toBe("/contact");

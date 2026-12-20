@@ -11,7 +11,9 @@ function MenuLink({ name, mobile = false, close }: { name: string; mobile?: bool
   const content = <>{name}{mobile && <span aria-hidden="true">→</span>}</>;
   const to = name === "Accueil" ? "/" : name === "À propos" ? "/a-propos" : name === "Nos produits" ? "/nos-produits" : name === "Fabrication" ? "/fabrication" : name === "Qualité" ? "/qualite" : name === "Actualité" ? "/actualite" : name === "Contact" ? "/contact" : null;
   if (to) {
-    return <Link to={to} className={path === to ? "on" : ""} aria-current={path === to ? "page" : undefined} onClick={close}>{content}</Link>;
+    /* Les pages d’un article gardent « Actualité » en rouge dans le menu. */
+    const on = path === to || (to !== "/" && path.startsWith(`${to}/`));
+    return <Link to={to} className={on ? "on" : ""} aria-current={path === to ? "page" : undefined} onClick={close}>{content}</Link>;
   }
   return <Soon>{content}</Soon>;
 }

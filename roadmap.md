@@ -8,10 +8,12 @@
 - [x] Page Qualité et certification : créée à l’identique des maquettes ordinateur et téléphone du paquet « qualité ».
 - [x] Page Fabrication : créée à l’identique des maquettes du paquet « fabrication », sans la pastille « Étapes à valider avec Babi » (retirée par le message de corrections).
 - [x] Page Actualité : créée à l’identique des maquettes ordinateur et téléphone du paquet « actualité » ; filtres par rubrique avec mise en page conservée.
-- [ ] Articles du journal : pages d’articles, recette complète et « Voir plus d’articles » inactifs en attendant les contenus du propriétaire.
+- [x] Pages d’articles : gabarits « Recette » et « Article » créés à l’identique des quatre maquettes ; pages du riz gras et du nouveau site reliées depuis la page Actualité ; partage Facebook, WhatsApp, LinkedIn et copie du lien ; « Toutes les recettes » ouvre Actualité sur la rubrique Recettes (confirmé).
+- [ ] Autres cartes du journal et « Voir plus d’articles » : sans page jusqu’au back-office.
+- [ ] Back-office des articles (connexion réservée à l’équipe, saisie, brouillon/publication, à la une, recette de la semaine, aperçu) : plan et questions envoyés ; ne rien construire avant la validation du propriétaire.
 - [x] Page Contact : créée à l’identique des maquettes ordinateur et téléphone du paquet « contact » ; boutons « Nous contacter » et lien « Contact » reliés ; FAQ avec les réponses du propriétaire.
 - [ ] Formulaire de contact : envoi des demandes par e-mail à l’adresse de contact de Babi, en attente de la configuration du domaine par le propriétaire ; d’ici là le formulaire n’envoie rien et renvoie vers le téléphone et l’e-mail. Afficher alors la confirmation à la place du formulaire.
-- [ ] Contact : décider du sort de « joignez votre CV » dans la FAQ (pas de champ fichier dans la maquette).
+- [x] Contact : pas de champ CV ; réponse 4 de la FAQ remplacée par le texte du propriétaire.
 - [x] Typographie : espace insécable avant « : », « ? » et « ! » sur toutes les pages.
 - [ ] Logo officiel haute définition : en attente du propriétaire.
 - [ ] Après la prochaine publication : supprimer les anciennes images inutilisées (atelier, engagement, équipe, inspire, homme au casque de l’ancienne page À propos, laboratoire), encore affichées par la version en ligne.
