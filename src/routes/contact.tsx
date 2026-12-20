@@ -16,7 +16,7 @@ const questions = [
   { q: "Où trouver les produits Babi ?", r: "Le double concentré Babi est distribué auprès des grossistes et commerçants de Conakry et de l’intérieur du pays. Écrivez-nous pour connaître le point de vente le plus proche." },
   { q: "Comment devenir distributeur ?", r: "Choisissez « La distribution » dans le formulaire et présentez votre activité : votre zone, votre type de commerce et les volumes envisagés. Notre équipe commerciale vous recontacte pour étudier votre demande." },
   { q: "Comment conserver le concentré après ouverture ?", r: "Refermez bien l’emballage, ou transvasez le concentré dans un récipient propre et fermé, puis conservez-le au frais. Utilisez-le dans les jours qui suivent l’ouverture." },
-  { q: "Puis-je envoyer une candidature spontanée ?", r: "Oui. Choisissez « Le recrutement » dans le formulaire, indiquez le poste ou le domaine qui vous intéresse, et joignez votre CV." },
+  { q: "Puis-je envoyer une candidature spontanée ?", r: "Oui. Choisissez « Le recrutement » dans le formulaire, présentez-vous et indiquez le poste ou le domaine qui vous intéresse. Notre équipe vous recontactera." },
 ];
 
 const Arrow = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
