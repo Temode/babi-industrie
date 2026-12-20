@@ -9,8 +9,8 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 
-const TELEPHONE = "+224 620 00 00 00";
-const EMAIL = "contact@babi-industrie.com";
+const TELEPHONE = "+224 626 39 31 41";
+const EMAIL = "contact@babiindustrie.com";
 
 const questions = [
   { q: "Où trouver les produits Babi ?", r: "Le double concentré Babi est distribué auprès des grossistes et commerçants de Conakry et de l’intérieur du pays. Écrivez-nous pour connaître le point de vente le plus proche." },
