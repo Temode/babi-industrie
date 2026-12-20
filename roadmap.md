@@ -9,7 +9,7 @@
 - [x] Page Fabrication : créée à l’identique des maquettes du paquet « fabrication », sans la pastille « Étapes à valider avec Babi » (retirée par le message de corrections).
 - [x] Page Actualité : créée à l’identique des maquettes ordinateur et téléphone du paquet « actualité » ; filtres par rubrique avec mise en page conservée.
 - [x] Pages d’articles : gabarits « Recette » et « Article » créés à l’identique des quatre maquettes ; pages du riz gras et du nouveau site reliées depuis la page Actualité ; partage Facebook, WhatsApp, LinkedIn et copie du lien ; « Toutes les recettes » ouvre Actualité sur la rubrique Recettes (confirmé).
-- [ ] Huit cartes du journal sans texte : visibles et non cliquables jusqu’à la saisie de leur texte dans le back-office.
+- [x] Huit articles du journal saisis et publiés d’après le document du propriétaire (3 recettes, 5 articles) : toutes les cartes de la page Actualité ouvrent leur page ; un article peut renvoyer vers un autre article.
 - [x] Back-office des articles (/admin) : connexion réservée à l’équipe, écrans Articles et Équipe, brouillon/publication, photo, aperçu ordinateur et téléphone, « À la une », « Recette de la semaine », « À lire aussi » automatique ; articles existants repris.
 - [ ] Premiers comptes : le propriétaire et le client créent chacun leur mot de passe par « Première connexion » sur /auth (adresses déjà inscrites comme administrateurs).
 - [ ] E-mails de confirmation et de mot de passe oublié : envoyés depuis une adresse Lovable jusqu’à la configuration du domaine d’envoi.

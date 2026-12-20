@@ -71,6 +71,13 @@ describe("Pages d’articles", () => {
     expect(pageDe(ligne({ corps: [{ type: "p", texte: "Bonjour" }] }))?.gabarit).toBe("article");
     expect(pageDe(ligne({ rubrique: "Recettes", etapes: [{ titre: "Servir", texte: "Servez." }] }))?.gabarit).toBe("recette");
   });
+  it("gardent les liens vers une page du site ou un autre article, et écartent toute autre destination", () => {
+    const liens = (vers: string) => pageDe(ligne({ corps: [{ type: "liens", liens: [{ libelle: "Lien", vers }] }] }));
+    expect(liens("/qualite")?.gabarit).toBe("article");
+    expect(liens("/actualite/riz-gras")?.gabarit).toBe("article");
+    expect(liens("https://exemple.test")).toBeUndefined();
+    expect(liens("/admin")).toBeUndefined();
+  });
   it("réunissent le début du titre et sa fin en rouge sur la carte", () => {
     expect(carteDe(ligne({})).titre).toBe("Babi-Industrie lance son nouveau site.");
   });

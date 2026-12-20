@@ -15,11 +15,22 @@ export const nomsDestinations: Record<Destination, string> = {
   "/fabrication": "Fabrication", "/qualite": "Qualité", "/nos-produits": "Nos produits", "/a-propos": "À propos", "/contact": "Contact",
 };
 
+/** Adresse de l’article visé par un lien « /actualite/<adresse> » ; `undefined` pour toute autre destination. */
+export function slugDuLien(vers: string): string | undefined {
+  return /^\/actualite\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(vers)?.[1];
+}
+/** Page du site visée par un lien ; `undefined` pour toute autre destination. */
+export function pageDuLien(vers: string): Destination | undefined {
+  return destinations.find(d => d === vers);
+}
+/* Un lien mène à une page du site ou à la page d’un article, jamais ailleurs. */
+const versSchema = z.string().refine(v => pageDuLien(v) !== undefined || slugDuLien(v) !== undefined);
+
 const blocSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("p"), texte: z.string() }),
   z.object({ type: z.literal("intertitre"), texte: z.string() }),
   z.object({ type: z.literal("citation"), texte: z.string(), auteur: z.string() }),
-  z.object({ type: z.literal("liens"), liens: z.array(z.object({ libelle: z.string(), vers: z.enum(destinations) })) }),
+  z.object({ type: z.literal("liens"), liens: z.array(z.object({ libelle: z.string(), vers: versSchema })) }),
 ]);
 const ingredientSchema = z.object({ quantite: z.string(), nom: z.string() });
 const etapeSchema = z.object({ titre: z.string(), texte: z.string() });

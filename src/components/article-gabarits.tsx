@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import logo from "@/assets/babi-logo.asset.json";
 import machine from "@/assets/babi-machine.webp.asset.json";
 import { LienArticle } from "@/components/lien-article";
-import type { Article, Page, PageArticle, PageRecette } from "@/lib/articles";
+import { pageDuLien, slugDuLien, type Article, type Page, type PageArticle, type PageRecette } from "@/lib/articles";
 import { liensDePartage } from "@/lib/partage";
 
 /* Gabarits des pages d’articles : le site public et l’aperçu du back-office affichent exactement la même chose. */
@@ -63,7 +63,8 @@ function Recette({ page, carte, aLire }: { page: PageRecette; carte: Article; aL
         <div className="bx-band">
           {carte.image && <img className="bx-plate" src={carte.image} alt={carte.alt} width={500} height={500} fetchPriority="high" />}
           <div className="bn-meta"><span className="bn-tg">{page.etiquette}</span><span>{carte.date}</span></div>
-          <h1>{page.titre}</h1>
+          {/* Bandeau rouge : la fin du titre suit le début sans changer de couleur. */}
+          <h1>{page.titre}{page.titreRouge && <> {page.titreRouge}</>}</h1>
           <p>{page.chapo}</p>
           <div className="bx-chips">
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>{carte.duree}</span>
@@ -123,7 +124,12 @@ function Article_({ page, carte, aLire }: { page: PageArticle; carte: Article; a
           {page.corps.map((b, i) => b.type === "p" ? <p key={i}>{b.texte}</p>
             : b.type === "intertitre" ? <h2 key={i}>{b.texte}</h2>
             : b.type === "citation" ? <blockquote className="quote" key={i}><p>{b.texte}</p><span>{b.auteur}</span></blockquote>
-            : <div className="links" key={i}>{b.liens.map((l, n) => <Link key={n} to={l.vers}>{l.libelle} <Arrow /></Link>)}</div>)}
+            : <div className="links" key={i}>{b.liens.map((l, n) => {
+              const slug = slugDuLien(l.vers);
+              const vers = pageDuLien(l.vers);
+              return slug ? <Link key={n} to="/actualite/$slug" params={{ slug }}>{l.libelle} <Arrow /></Link>
+                : vers ? <Link key={n} to={vers}>{l.libelle} <Arrow /></Link> : null;
+            })}</div>)}
           <div className="bx-foot">
             <Partage titre={carte.titre} />
             <Link to="/contact" className="bb-btn red">Nous contacter</Link>

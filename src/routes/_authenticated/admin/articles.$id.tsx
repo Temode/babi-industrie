@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -9,8 +9,8 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
-import { articleAdminQuery, rafraichirArticles } from "@/lib/admin-articles";
-import { destinations, erreursDe, formulaireDe, formulaireVide, ligneDe, nomsDestinations, rubriqueDe, rubriques, slugDe, type Bloc, type Formulaire, type Ligne, type Statut } from "@/lib/articles";
+import { articleAdminQuery, listeAdminQuery, rafraichirArticles } from "@/lib/admin-articles";
+import { destinations, erreursDe, formulaireDe, formulaireVide, ligneDe, nomsDestinations, rubriqueDe, rubriques, slugDe, slugDuLien, titreComplet, type Bloc, type Formulaire, type Ligne, type Statut } from "@/lib/articles";
 
 const NOUVEAU = "nouveau";
 export const Route = createFileRoute("/_authenticated/admin/articles/$id")({
@@ -44,7 +44,7 @@ function Champ({ id, label, aide, children }: { id: string; label: string; aide?
 function Section({ titre, children }: { titre: string; children: ReactNode }) {
   return <section className="space-y-4 rounded-xl border bg-card p-5"><h2 className="text-lg font-bold">{titre}</h2>{children}</section>;
 }
-const nomsBlocs: Record<Bloc["type"], string> = { p: "Paragraphe", intertitre: "Intertitre", citation: "Citation", liens: "Liens vers des pages du site" };
+const nomsBlocs: Record<Bloc["type"], string> = { p: "Paragraphe", intertitre: "Intertitre", citation: "Citation", liens: "Liens vers des pages ou des articles du site" };
 const TYPES_PHOTO = ["image/jpeg", "image/png", "image/webp"];
 const extensions: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
@@ -123,6 +123,13 @@ function Editeur({ ligne }: { ligne: Ligne | null }) {
   }
 
   const cadrage = Number(/center (\d+)%/.exec(f.cadrage)?.[1] ?? 50);
+  /* Un lien peut aussi mener à un autre article publié qui a sa page. */
+  const { data: liste } = useQuery(listeAdminQuery);
+  const articlesLies = (actuel: string) => {
+    const dispo = (liste ?? []).filter(a => a.id !== ligne?.id && a.statut === "publie" && a.a_page === true)
+      .map(a => ({ vers: `/actualite/${a.slug}`, nom: `Article\u00a0: ${titreComplet(a)}` }));
+    return !slugDuLien(actuel) || dispo.some(a => a.vers === actuel) ? dispo : [...dispo, { vers: actuel, nom: "Article non publié ou sans texte" }];
+  };
   const aCitation = f.corps.some(b => b.type === "citation");
   const ajouterBloc = (type: Bloc["type"]) => maj("corps", [...f.corps,
     type === "citation" ? { type, texte: "", auteur: f.auteur } : type === "liens" ? { type, liens: [{ libelle: "", vers: "/fabrication" }] } : { type, texte: "" }]);
@@ -224,9 +231,12 @@ function Editeur({ ligne }: { ligne: Ligne | null }) {
             {b.type === "liens" && <>
               {b.liens.map((l, n) => <div key={n} className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-[minmax(0,1fr)_200px_auto]">
                 <Input aria-label={`Texte du lien ${n + 1}`} placeholder="Notre fabrication" value={l.libelle} onChange={e => majListe("corps", i, { ...b, liens: b.liens.map((x, k) => k === n ? { ...x, libelle: e.target.value } : x) })} />
-                <Select value={l.vers} onValueChange={v => { const vers = destinations.find(d => d === v); if (vers) majListe("corps", i, { ...b, liens: b.liens.map((x, k) => k === n ? { ...x, vers } : x) }); }}>
+                <Select value={l.vers} onValueChange={vers => majListe("corps", i, { ...b, liens: b.liens.map((x, k) => k === n ? { ...x, vers } : x) })}>
                   <SelectTrigger aria-label={`Page du lien ${n + 1}`}><SelectValue /></SelectTrigger>
-                  <SelectContent>{destinations.map(d => <SelectItem key={d} value={d}>{nomsDestinations[d]}</SelectItem>)}</SelectContent>
+                  <SelectContent>
+                    {destinations.map(d => <SelectItem key={d} value={d}>{nomsDestinations[d]}</SelectItem>)}
+                    {articlesLies(l.vers).map(a => <SelectItem key={a.vers} value={a.vers}>{a.nom}</SelectItem>)}
+                  </SelectContent>
                 </Select>
                 <Button type="button" variant="ghost" size="sm" className="text-destructive hover:text-destructive" onClick={() => majListe("corps", i, { ...b, liens: b.liens.filter((_, k) => k !== n) })}>Retirer</Button>
               </div>)}
