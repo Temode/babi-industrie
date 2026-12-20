@@ -9,7 +9,7 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 
-const TELEPHONE = "+224 626 39 31 41";
+const TELEPHONE = "+224 611 88 09 09";
 const EMAIL = "contact@babiindustrie.com";
 
 const questions = [
