@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -11,6 +12,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { SiteHeader, SiteFooter } from "@/components/site-layout";
+import { Toaster } from "@/components/ui/sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -129,15 +132,34 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  /* Le back-office et la connexion n’affichent pas l’en-tête ni le pied de page du site. */
+  const interne = useRouterState({ select: s => /^\/(admin|auth|reset-password)(\/|$)/.test(s.location.pathname) });
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      void router.invalidate();
+      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [router, queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div id="top" className="bb antialiased">
-        <SiteHeader />
-        <Outlet />
-        <SiteFooter />
-      </div>
+      {interne ? (
+        <div className="min-h-screen bg-background text-foreground antialiased">
+          <Outlet />
+        </div>
+      ) : (
+        <div id="top" className="bb antialiased">
+          <SiteHeader />
+          <Outlet />
+          <SiteFooter />
+        </div>
+      )}
+      <Toaster position="top-center" richColors />
     </QueryClientProvider>
   );
 }

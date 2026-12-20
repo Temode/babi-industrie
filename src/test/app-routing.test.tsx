@@ -31,6 +31,12 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/actualite/riz-gras").at(-1)?.routeId).toBe("/actualite_/$slug");
   });
+  it("matches the back-office at /admin and its sign-in page at /auth", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/admin").at(-1)?.routeId).toBe("/_authenticated/admin/");
+    expect(router.matchRoutes("/admin/equipe").at(-1)?.routeId).toBe("/_authenticated/admin/equipe");
+    expect(router.matchRoutes("/auth").at(-1)?.routeId).toBe("/auth");
+  });
   it("matches the Contact page at /contact", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/contact").at(-1)?.routeId).toBe("/contact");

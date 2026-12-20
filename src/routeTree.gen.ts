@@ -10,17 +10,30 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as ActualiteRouteImport } from './routes/actualite'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FabricationRouteImport } from './routes/fabrication'
 import { Route as NosProduitsRouteImport } from './routes/nos-produits'
 import { Route as QualiteRouteImport } from './routes/qualite'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as ActualiteSlugRouteImport } from './routes/actualite_.$slug'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminEquipeRouteImport } from './routes/_authenticated/admin/equipe'
+import { Route as AuthenticatedApercuIdRouteImport } from './routes/_authenticated/apercu.$id'
+import { Route as AuthenticatedAdminArticlesIdRouteImport } from './routes/_authenticated/admin/articles.$id'
+import { Route as ApiPublicPhotosSplatRouteImport } from './routes/api/public/photos/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AProposRoute = AProposRouteImport.update({
@@ -31,6 +44,11 @@ const AProposRoute = AProposRouteImport.update({
 const ActualiteRoute = ActualiteRouteImport.update({
   id: '/actualite',
   path: '/actualite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -53,9 +71,46 @@ const QualiteRoute = QualiteRouteImport.update({
   path: '/qualite',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ActualiteSlugRoute = ActualiteSlugRouteImport.update({
   id: '/actualite_/$slug',
   path: '/actualite/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminEquipeRoute =
+  AuthenticatedAdminEquipeRouteImport.update({
+    id: '/equipe',
+    path: '/equipe',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedApercuIdRoute = AuthenticatedApercuIdRouteImport.update({
+  id: '/apercu/$id',
+  path: '/apercu/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminArticlesIdRoute =
+  AuthenticatedAdminArticlesIdRouteImport.update({
+    id: '/articles/$id',
+    path: '/articles/$id',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const ApiPublicPhotosSplatRoute = ApiPublicPhotosSplatRouteImport.update({
+  id: '/api/public/photos/$',
+  path: '/api/public/photos/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -63,32 +118,56 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/actualite': typeof ActualiteRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/fabrication': typeof FabricationRoute
   '/nos-produits': typeof NosProduitsRoute
   '/qualite': typeof QualiteRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/actualite/$slug': typeof ActualiteSlugRoute
+  '/admin/equipe': typeof AuthenticatedAdminEquipeRoute
+  '/apercu/$id': typeof AuthenticatedApercuIdRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/admin/articles/$id': typeof AuthenticatedAdminArticlesIdRoute
+  '/api/public/photos/$': typeof ApiPublicPhotosSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/actualite': typeof ActualiteRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/fabrication': typeof FabricationRoute
   '/nos-produits': typeof NosProduitsRoute
   '/qualite': typeof QualiteRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/actualite/$slug': typeof ActualiteSlugRoute
+  '/admin/equipe': typeof AuthenticatedAdminEquipeRoute
+  '/apercu/$id': typeof AuthenticatedApercuIdRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
+  '/admin/articles/$id': typeof AuthenticatedAdminArticlesIdRoute
+  '/api/public/photos/$': typeof ApiPublicPhotosSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/a-propos': typeof AProposRoute
   '/actualite': typeof ActualiteRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/fabrication': typeof FabricationRoute
   '/nos-produits': typeof NosProduitsRoute
   '/qualite': typeof QualiteRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/actualite_/$slug': typeof ActualiteSlugRoute
+  '/_authenticated/admin/equipe': typeof AuthenticatedAdminEquipeRoute
+  '/_authenticated/apercu/$id': typeof AuthenticatedApercuIdRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/admin/articles/$id': typeof AuthenticatedAdminArticlesIdRoute
+  '/api/public/photos/$': typeof ApiPublicPhotosSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -96,42 +175,70 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/actualite'
+    | '/auth'
     | '/contact'
     | '/fabrication'
     | '/nos-produits'
     | '/qualite'
+    | '/reset-password'
+    | '/admin'
     | '/actualite/$slug'
+    | '/admin/equipe'
+    | '/apercu/$id'
+    | '/admin/'
+    | '/admin/articles/$id'
+    | '/api/public/photos/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/a-propos'
     | '/actualite'
+    | '/auth'
     | '/contact'
     | '/fabrication'
     | '/nos-produits'
     | '/qualite'
+    | '/reset-password'
     | '/actualite/$slug'
+    | '/admin/equipe'
+    | '/apercu/$id'
+    | '/admin'
+    | '/admin/articles/$id'
+    | '/api/public/photos/$'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/a-propos'
     | '/actualite'
+    | '/auth'
     | '/contact'
     | '/fabrication'
     | '/nos-produits'
     | '/qualite'
+    | '/reset-password'
+    | '/_authenticated/admin'
     | '/actualite_/$slug'
+    | '/_authenticated/admin/equipe'
+    | '/_authenticated/apercu/$id'
+    | '/_authenticated/admin/'
+    | '/_authenticated/admin/articles/$id'
+    | '/api/public/photos/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AProposRoute: typeof AProposRoute
   ActualiteRoute: typeof ActualiteRoute
+  AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   FabricationRoute: typeof FabricationRoute
   NosProduitsRoute: typeof NosProduitsRoute
   QualiteRoute: typeof QualiteRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ActualiteSlugRoute: typeof ActualiteSlugRoute
+  ApiPublicPhotosSplatRoute: typeof ApiPublicPhotosSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -141,6 +248,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/a-propos': {
@@ -155,6 +269,13 @@ declare module '@tanstack/react-router' {
       path: '/actualite'
       fullPath: '/actualite'
       preLoaderRoute: typeof ActualiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -185,6 +306,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QualiteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/actualite_/$slug': {
       id: '/actualite_/$slug'
       path: '/actualite/$slug'
@@ -192,18 +327,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActualiteSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/equipe': {
+      id: '/_authenticated/admin/equipe'
+      path: '/equipe'
+      fullPath: '/admin/equipe'
+      preLoaderRoute: typeof AuthenticatedAdminEquipeRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/apercu/$id': {
+      id: '/_authenticated/apercu/$id'
+      path: '/apercu/$id'
+      fullPath: '/apercu/$id'
+      preLoaderRoute: typeof AuthenticatedApercuIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/articles/$id': {
+      id: '/_authenticated/admin/articles/$id'
+      path: '/articles/$id'
+      fullPath: '/admin/articles/$id'
+      preLoaderRoute: typeof AuthenticatedAdminArticlesIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/api/public/photos/$': {
+      id: '/api/public/photos/$'
+      path: '/api/public/photos/$'
+      fullPath: '/api/public/photos/$'
+      preLoaderRoute: typeof ApiPublicPhotosSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminEquipeRoute: typeof AuthenticatedAdminEquipeRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminArticlesIdRoute: typeof AuthenticatedAdminArticlesIdRoute
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
+  {
+    AuthenticatedAdminEquipeRoute: AuthenticatedAdminEquipeRoute,
+    AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+    AuthenticatedAdminArticlesIdRoute: AuthenticatedAdminArticlesIdRoute,
+  }
+
+const AuthenticatedAdminRouteRouteWithChildren =
+  AuthenticatedAdminRouteRoute._addFileChildren(
+    AuthenticatedAdminRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
+  AuthenticatedApercuIdRoute: typeof AuthenticatedApercuIdRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
+  AuthenticatedApercuIdRoute: AuthenticatedApercuIdRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AProposRoute: AProposRoute,
   ActualiteRoute: ActualiteRoute,
+  AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   FabricationRoute: FabricationRoute,
   NosProduitsRoute: NosProduitsRoute,
   QualiteRoute: QualiteRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ActualiteSlugRoute: ActualiteSlugRoute,
+  ApiPublicPhotosSplatRoute: ApiPublicPhotosSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

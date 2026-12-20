@@ -35,4 +35,8 @@ use the editor.
 
 - Keep the shared site header and footer around the root Outlet, using `src/components/site-layout.tsx`, so all public pages use consistent navigation without duplicate markup.
 
-- Keep editorial collections (journal articles) as typed lists in `src/data/`, separate from route files, so entries can be added without touching page markup; move them to stored data once full article bodies arrive.
+- Journal articles live in the Lovable Cloud `articles` table: public pages read published rows through server functions in `src/lib/articles.functions.ts`, the back-office (`/admin`, under `src/routes/_authenticated/`) reads and writes in the browser with the member's session, and shared rules stay pure in `src/lib/articles.ts`, so row-level access rules are the single gate and the logic stays testable.
+
+- Team access is an allow-list (`equipe_membres`) with roles in `user_roles`; member and role changes go only through the `equipe_*` database functions, because sign-up must stay closed to unlisted addresses and one administrator must always remain.
+
+- Article photos sit in the private `articles` storage bucket and are served by `/api/public/photos/*`, because the workspace blocks public buckets.
